@@ -71,6 +71,7 @@ const items = [
   { name: '割り算筆算バトル', repo: 'warizanbattle', category: '教材', subject: '算数', grade: '4年生中心（復習5〜6年生）', desc: 'ファンタジー世界でモンスターと戦いながら、割り算の筆算を「たてる・かける・ひく・おろす」の順番で練習する。' },
   { name: '割り算ファンタジーバトル', repo: 'warizanland', category: '教材', subject: '算数', grade: '3年生中心', desc: 'ファンタジー世界の冒険とバトルを楽しみながら、あまりのない割り算・あまりのある割り算を練習する。' },
   { name: '小数マスター PARK', repo: 'syousuumaster', category: '教材', subject: '算数', grade: '3年生', desc: '0.1と1/10の関係を、分数小数マッチや数直線レースなど5つのアトラクションで学ぶゲームパーク。単位換算のおさらいも収録。間違えた問題の弱点特訓つき。', new: true },
+  { name: 'ぶんすランド', repo: 'bunsu-land', category: '教材', subject: '算数', grade: '2年生', desc: '同じ大きさに分ける「等分」と、1つ分を表す「単位分数」を、6つの島の冒険で学ぶ分数入門教材。切る・つなぐ・比べる・注ぐ・作る遊びを通して、1/2や1/4の意味に気づいていく。ナビアン図鑑や、きずなで進化する仕組み付き。', new: true },
   { name: '約分クラッシュ', repo: 'yakubuncrash', category: '教材', subject: '算数', grade: '5年生中心', desc: '分数の約分をすばやく判断するゲーム。' },
   { name: '約分スラッシュ', repo: 'yakubunslash', category: '教材', subject: '算数', grade: '5〜6年生（発展）', desc: '約分をゲーム形式で練習するバトル教材。' },
   { name: '分数のかけ算・わり算', repo: '-bunkakebunwari', category: '教材', subject: '算数', grade: '6年生', desc: '分数×分数・÷分数をステップで考えながら解く冒険型教材。XPとバッジ集め、間違えた問題のとっくん付き。' },
@@ -380,7 +381,7 @@ const MATH_CARD_REPOS = new Set([
   'mojisiki', 'omosa-hakari', 'enmenseki', 'taiseki', 'tanilabo', 'ratiopark', 'hirei-hanpirei',
   'rittaikihon', 'sententaisyo', 'narabikumiawase', 'detakatuyou', 'keisan-fantasy',
   'tashizan-hissan', 'hikizan-hissan', 'kakudo-hunter', 'core-numberbattle',
-  'kousiki-siwake', 'bai-yaku-maze', 'nagasa-hunter', 'bunsu4nen', 'shosu4nen', 'shosu-kakezan', 'shosu-warizan'
+  'kousiki-siwake', 'bai-yaku-maze', 'nagasa-hunter', 'bunsu4nen', 'shosu4nen', 'shosu-kakezan', 'shosu-warizan', 'bunsu-land'
 ]);
 
 const SCIENCE_CARD_REPOS = new Set(['rika3nen', 'rika4nen', 'rika5nen', 'rika6nen']);
