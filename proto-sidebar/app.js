@@ -57,6 +57,7 @@ const items = [
   { name: 'ことのは ― 敬語のたしなみ ―', repo: 'keigo-kotonoha', category: '教材', subject: '国語', grade: '5〜6年生', desc: '学校生活の場面で、相手に応じた敬語を選び、敬語の使い方をジャッジしながら学ぶ。' },
   { name: 'じしょマスター', repo: 'kokugojiten', category: '教材', subject: '国語', grade: '3〜4年生中心', desc: 'つめ・行・はしらを手がかりに国語辞典を引き、五十音順や60秒チャレンジで言葉を調べる力を育てる。' },
   { name: '漢字マスター書取り練習', repo: 'kanjiapp', category: '教材', subject: '国語', grade: '1〜6年生', desc: '学年別の漢字を書いて覚え、書き取り練習と確認に取り組むWebアプリ。' },
+  { name: '漢字クラフト', repo: 'kanji-shikumi-lab', category: '教材', subject: '国語', grade: '1〜6年生', desc: '配当漢字1026字を、パーツに分ける・組み立てる・構造を見る・部首を当てるの4モードと唱え歌で、形のしくみから覚える学習アプリ。間違えた漢字は記録され、特訓で克服できる。パーツ図鑑と、パーツ・部首の名前当てクイズ付き。', new: true },
   { name: '漢字読みファンタジー', repo: 'kanjirensyu', category: '教材', subject: '国語', grade: '1〜6年生', desc: 'ファンタジー世界を進みながら、漢字の読みを答えて楽しく練習する教材。' },
   { name: 'ローマ字ファンタジー', repo: 'typing', category: '教材', subject: '国語', grade: '3〜6年生（3年生中心）', desc: 'ローマ字を見てかなやことばを入力。NAVI Fantasyとモンスター・バトルで、ローマ字の読み書きとキーボード入力を練習する。' },
   { name: 'ひらがな・カタカナ', repo: 'hiraganakatakana', category: '教材', subject: '国語', grade: '1年生', desc: 'ひらがなとカタカナを楽しく練習するサイト。' },
