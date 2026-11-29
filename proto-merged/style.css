@@ -580,3 +580,8 @@ body[data-mode="student"] h3 ruby {
 .group-count { font-size: 13px; font-weight: 700; color: #97865f; margin-left: 10px; }
 .group-theme { font-size: 15.5px; font-weight: 800; color: #6b5b33; border-left: 6px solid #f2b33d; padding-left: 10px; margin-top: 10px; }
 .proto-badge { background: #ffcf3f; color: #6b5200; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; margin-left: 10px; white-space: nowrap; }
+
+/* proto-merged: hero art in front of the yellow blob */
+body[data-mode="student"] .hero::after { z-index: 0; }
+body[data-mode="student"] .hero-inner { z-index: 1; }
+body[data-mode="student"] .student-hero-art { position: relative; z-index: 3; }
