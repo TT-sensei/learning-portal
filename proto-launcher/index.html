@@ -50,7 +50,6 @@
   .badge-new { position: absolute; top: 10px; left: 10px; background: #ff5252; color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
   .fav { position: absolute; top: 8px; right: 8px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 20px; cursor: pointer; color: #c9b98a; box-shadow: 0 2px 5px rgba(0,0,0,.18); }
   .fav.on { color: #ffb400; }
-  .repo-btn { margin-top: 10px; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 2px solid #cfd8e0; background: #f4f8fb; color: #33617f; cursor: pointer; }
   .results-head { margin: 20px 0 12px; font-size: 18px; font-weight: 800; }
   footer { text-align: center; color: #a08e64; font-size: 13px; padding: 26px 10px 40px; }
   [hidden] { display: none !important; }
@@ -2309,9 +2308,7 @@ function cardHtml(it, favs) {
     + '<button class="fav' + (fav ? ' on' : '') + '" type="button" data-fav="' + esc(k) + '" aria-label="お気に入り">' + (fav ? '★' : '☆') + '</button></div>'
     + '<div class="body"><div class="name">' + esc(it.name) + '</div>'
     + '<div class="meta">' + esc(it.shelf) + ' ・ ' + esc(it.theme) + (it.aud === 'student' ? ' ・ ' + esc(it.glabel) : '') + '</div>'
-    + '<div class="desc">' + esc(it.desc) + '</div>'
-    + (it.aud === 'teacher' ? '<button class="repo-btn" type="button" data-repo="' + esc(it.repo) + '">GitHubのリポジトリ ↗</button>' : '')
-    + '</div></a>';
+    + '<div class="desc">' + esc(it.desc) + '</div></div></a>';
 }
 
 function gradeOk(it) { return grade === 0 || it.grades.length === 0 || it.grades.includes(grade); }
@@ -2380,12 +2377,6 @@ function bindCards() {
     a.addEventListener('click', () => {
       const it = ITEMS.find(x => keyOf(x) === a.dataset.key);
       if (it) recordRecent(it);
-    });
-  });
-  document.querySelectorAll('[data-repo]').forEach(btn => {
-    btn.addEventListener('click', ev => {
-      ev.preventDefault(); ev.stopPropagation();
-      window.open('https://github.com/TT-sensei/' + btn.dataset.repo, '_blank', 'noopener');
     });
   });
   document.querySelectorAll('[data-fav]').forEach(btn => {
