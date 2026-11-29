@@ -21,18 +21,51 @@ const StorageManager = await Promise.race([
   new Promise(resolve => setTimeout(() => resolve(null), 1200)),
 ]).then(manager => manager || LocalStorageFallback);
 
-const NAVI_LEARNING_SCENE_BASE = 'https://raw.githubusercontent.com/TT-sensei/navi-character-/main/assets/web/groups/learning/';
+const NAVI_LEARNING_SCENE_BASE = 'https://raw.githubusercontent.com/TT-sensei/navi-character-/main/assets/web/groups/';
 const HERO_LEARNING_SCENES = [
-  'group-learning-japanese-reading.webp',
-  'group-learning-japanese-discussion.webp',
-  'group-learning-math-diagram.webp',
-  'group-learning-math-shapes.webp',
-  'group-learning-science-observation.webp',
-  'group-learning-science-experiment.webp',
-  'group-learning-social-map.webp',
-  'group-learning-social-sources.webp',
-  'group-learning-pair-consulting.webp',
-  'group-learning-pair-exchange.webp'
+  'group-standing.webp',
+  'group-cheering.webp',
+  'group-studying.webp',
+  'group-celebration.webp',
+  'group-huddle.webp',
+  'group-jumping.webp',
+  'group-confetti-jump.webp',
+  'group-music-room.webp',
+  'group-celebration-cake.webp',
+  'group-trophy-steps.webp',
+  'group-balloon-arch.webp',
+  'group-high-five.webp',
+  'group-goal-tape.webp',
+  'group-lead-riku-science.webp',
+  'group-lead-sora-reading.webp',
+  'group-lead-kai-tablet.webp',
+  'group-lead-saku-art.webp',
+  'group-lead-tsuki-music.webp',
+  'group-lead-nami-rope.webp',
+  'group-lead-riku-nature.webp',
+  'group-lead-sora-measure.webp',
+  'group-lead-kai-geometry.webp',
+  'group-lead-tsuki-ball.webp',
+  'group-lead-nami-cleaning.webp',
+  'group-lead-riku-town.webp',
+  'group-lead-saku-picnic.webp',
+  'group-lead-sora-stars.webp',
+  'group-lead-kai-craft.webp',
+  'group-lead-nami-garden.webp',
+  'group-lead-sora-globe.webp',
+  'group-lead-tsuki-dance.webp',
+  'group-lead-nami-snow.webp',
+  'group-lead-saku-origami.webp',
+  'group-lead-riku-shop.webp',
+  'group-lead-kai-microscope.webp',
+  'group-lead-tsuki-ironbar.webp',
+  'group-lead-nami-speech.webp',
+  'group-clear-medals.webp',
+  'group-clear-star.webp',
+  'group-clear-crown.webp',
+  'group-clear-treasure.webp',
+  'group-clear-gem.webp',
+  'group-clear-rainbow.webp'
 ];
 let currentHeroLearningScene = '';
 
@@ -48,134 +81,134 @@ function setRandomHeroLearningScene() {
 
 const items = [
   { name: 'EDU KIT', repo: 'edu-kit', category: '素材', subject: 'その他', grade: '共通基盤', desc: 'AIと人が教材制作の共通素材を選ぶための統合ハブ。', foundation: true },
-  { name: 'かなどっち？', repo: 'kanadocchi-', category: '教材', subject: '国語', grade: '年長〜1年生', desc: 'は・を・へ、小さいゃゅょ・っ、のばす音を2択で学ぶ教材。' },
-  { name: 'こそあど！', repo: 'kosoado', category: '教材', subject: '国語', grade: '3〜4年生', desc: '場面にいる話し手・聞き手・ものや場所の関係から、「これ・それ・あれ・どれ」などの指示語を考える。' },
-  { name: '熟語の組み立て', repo: 'jyukugo-sort', category: '教材', subject: '国語', grade: '6年生', desc: '熟語を見て、漢字や語の関係から成り立ちを考え、分類する学習ゲーム。' },
+  { name: 'かなどっち？', repo: 'kanadocchi-', category: '教材', subject: '国語', grade: '年長〜1年生', theme: 'ことば', desc: 'は・を・へ、小さいゃゅょ・っ、のばす音を2択で学ぶ教材。' },
+  { name: 'こそあど！', repo: 'kosoado', category: '教材', subject: '国語', grade: '3〜4年生', theme: 'ことば', desc: '場面にいる話し手・聞き手・ものや場所の関係から、「これ・それ・あれ・どれ」などの指示語を考える。' },
+  { name: '熟語の組み立て', repo: 'jyukugo-sort', category: '教材', subject: '国語', grade: '6年生', theme: '漢字・もじ・ローマ字', desc: '熟語を見て、漢字や語の関係から成り立ちを考え、分類する学習ゲーム。' },
   { name: 'NAVIキャラクター素材サイト', repo: 'navi-character-', category: '素材', subject: 'その他', grade: '先生向け・共通素材', desc: '6人のナビキャラの通常・日常・学習・ファンタジー画像と、モンスター素材を確認できる素材サイト。', foundation: true, site: true },
-  { name: 'ことばのつらなり', repo: 'bunnotsukuri', category: '教材', subject: '国語', grade: '3〜6年生中心', desc: '主語・述語・修飾語に目を向け、言葉を並べて文を組み立てる学習教材。10ステージ・111問で、ヒントや別解判定にも対応。' },
-  { name: 'ことラボ', repo: 'kotorabo', category: '教材', subject: '国語', grade: '1〜6年生', desc: 'ことば→文→文と文→文章の4LABで、語彙・文づくり・つながり・文章表現を段階的に学ぶ。' },
-  { name: 'ことのは ― 敬語のたしなみ ―', repo: 'keigo-kotonoha', category: '教材', subject: '国語', grade: '5〜6年生', desc: '学校生活の場面で、相手に応じた敬語を選び、敬語の使い方をジャッジしながら学ぶ。' },
-  { name: 'じしょマスター', repo: 'kokugojiten', category: '教材', subject: '国語', grade: '3〜4年生中心', desc: 'つめ・行・はしらを手がかりに国語辞典を引き、五十音順や60秒チャレンジで言葉を調べる力を育てる。' },
-  { name: '漢字マスター書取り練習', repo: 'kanjiapp', category: '教材', subject: '国語', grade: '1〜6年生', desc: '学年別の漢字を書いて覚え、書き取り練習と確認に取り組むWebアプリ。' },
-  { name: '漢字クラフト', repo: 'kanji-shikumi-lab', category: '教材', subject: '国語', grade: '1〜6年生', desc: '配当漢字1026字を、パーツに分ける・組み立てる・構造を見る・部首を当てるの4モードと唱え歌で、形のしくみから覚える学習アプリ。間違えた漢字は記録され、特訓で克服できる。パーツ図鑑と、パーツ・部首の名前当てクイズ付き。', new: true },
-  { name: '漢字読みファンタジー', repo: 'kanjirensyu', category: '教材', subject: '国語', grade: '1〜6年生', desc: 'ファンタジー世界を進みながら、漢字の読みを答えて楽しく練習する教材。' },
-  { name: 'ローマ字ファンタジー', repo: 'typing', category: '教材', subject: '国語', grade: '3〜6年生（3年生中心）', desc: 'ローマ字を見てかなやことばを入力。NAVI Fantasyとモンスター・バトルで、ローマ字の読み書きとキーボード入力を練習する。' },
-  { name: 'ひらがな・カタカナ', repo: 'hiraganakatakana', category: '教材', subject: '国語', grade: '1年生', desc: 'ひらがなとカタカナを楽しく練習するサイト。' },
-  { name: 'ことばのしらべ', repo: 'kotobanosirabe', category: '教材', subject: '国語', grade: '3〜6年生中心', desc: 'ことわざ、慣用句、四字熟語、への興味を広げ理解を深める国語教材。' },
-  { name: 'インタビュー学習', repo: 'interviews-', category: '教材', subject: '国語', grade: '3〜6年生（活動内容による）', desc: '質問づくりや記録に使えるデジタルワークシート。' },
+  { name: 'ことばのつらなり', repo: 'bunnotsukuri', category: '教材', subject: '国語', grade: '3〜6年生中心', theme: 'ことば', desc: '主語・述語・修飾語に目を向け、言葉を並べて文を組み立てる学習教材。10ステージ・111問で、ヒントや別解判定にも対応。' },
+  { name: 'ことラボ', repo: 'kotorabo', category: '教材', subject: '国語', grade: '1〜6年生', theme: 'ことば', desc: 'ことば→文→文と文→文章の4LABで、語彙・文づくり・つながり・文章表現を段階的に学ぶ。' },
+  { name: 'ことのは ― 敬語のたしなみ ―', repo: 'keigo-kotonoha', category: '教材', subject: '国語', grade: '5〜6年生', theme: 'ことば', desc: '学校生活の場面で、相手に応じた敬語を選び、敬語の使い方をジャッジしながら学ぶ。' },
+  { name: 'じしょマスター', repo: 'kokugojiten', category: '教材', subject: '国語', grade: '3〜4年生中心', theme: 'ことば', desc: 'つめ・行・はしらを手がかりに国語辞典を引き、五十音順や60秒チャレンジで言葉を調べる力を育てる。' },
+  { name: '漢字マスター書取り練習', repo: 'kanjiapp', category: '教材', subject: '国語', grade: '1〜6年生', theme: '漢字・もじ・ローマ字', desc: '学年別の漢字を書いて覚え、書き取り練習と確認に取り組むWebアプリ。' },
+  { name: '漢字クラフト', repo: 'kanji-shikumi-lab', category: '教材', subject: '国語', grade: '1〜6年生', theme: '漢字・もじ・ローマ字', desc: '配当漢字1026字を、パーツに分ける・組み立てる・構造を見る・部首を当てるの4モードと唱え歌で、形のしくみから覚える学習アプリ。間違えた漢字は記録され、特訓で克服できる。パーツ図鑑と、パーツ・部首の名前当てクイズ付き。', new: true },
+  { name: '漢字読みファンタジー', repo: 'kanjirensyu', category: '教材', subject: '国語', grade: '1〜6年生', theme: '漢字・もじ・ローマ字', desc: 'ファンタジー世界を進みながら、漢字の読みを答えて楽しく練習する教材。' },
+  { name: 'ローマ字ファンタジー', repo: 'typing', category: '教材', subject: '国語', grade: '3〜6年生（3年生中心）', theme: '漢字・もじ・ローマ字', desc: 'ローマ字を見てかなやことばを入力。NAVI Fantasyとモンスター・バトルで、ローマ字の読み書きとキーボード入力を練習する。' },
+  { name: 'ひらがな・カタカナ', repo: 'hiraganakatakana', category: '教材', subject: '国語', grade: '1年生', theme: '漢字・もじ・ローマ字', desc: 'ひらがなとカタカナを楽しく練習するサイト。' },
+  { name: 'ことばのしらべ', repo: 'kotobanosirabe', category: '教材', subject: '国語', grade: '3〜6年生中心', theme: '漢字・もじ・ローマ字', desc: 'ことわざ、慣用句、四字熟語、への興味を広げ理解を深める国語教材。' },
+  { name: 'インタビュー学習', repo: 'interviews-', category: '教材', subject: '国語', grade: '3〜6年生（活動内容による）', theme: '書く・話す', desc: '質問づくりや記録に使えるデジタルワークシート。' },
   { name: 'ことばさがしメーカー', repo: 'wordpuzzles-', category: 'ツール', subject: '国語', grade: '小学生・先生向け（問題作成）', desc: '好きなことばを使って、小学生向けのことば探し問題を作成する。' },
 
-  { name: 'すうじのぼうけん', repo: '1nensasuuworld', category: '教材', subject: '算数', grade: '1年生', desc: '1〜10の数、10の合成、数の分解、たし算、ひき算、文章問題を、ファンタジー世界の冒険とモンスター・バトルで学ぶ。' },
-  { name: '掛け算のひっ算', repo: 'magical-kakezan', category: '教材', subject: '算数', grade: '3〜4年生中心', desc: '2桁×1桁、2桁×2桁、3桁×2桁の筆算を、繰り上がりを意識しながらレベル別に練習する。' },
-  { name: 'たしひきファンタジーバトル', repo: 'tashi-hiki', category: '教材', subject: '算数', grade: '1年生中心', desc: 'たし算・ひき算を、問題→バトル→特訓→再挑戦の流れでくり返し練習するファンタジー教材。' },
-  { name: '九九ファンタジーバトル', repo: 'kuku-battle-', category: '教材', subject: '算数', grade: '2年生中心', desc: '九九1〜9の段を、のぼり・くだり・ランダムで練習。誤答記録、九九マップ、特訓、モンスター図鑑で定着を目指す。' },
-  { name: '割り算筆算バトル', repo: 'warizanbattle', category: '教材', subject: '算数', grade: '4年生中心（復習5〜6年生）', desc: 'ファンタジー世界でモンスターと戦いながら、割り算の筆算を「たてる・かける・ひく・おろす」の順番で練習する。' },
-  { name: '割り算ファンタジーバトル', repo: 'warizanland', category: '教材', subject: '算数', grade: '3年生中心', desc: 'ファンタジー世界の冒険とバトルを楽しみながら、あまりのない割り算・あまりのある割り算を練習する。' },
-  { name: '小数マスター PARK', repo: 'syousuumaster', category: '教材', subject: '算数', grade: '3年生', desc: '0.1と1/10の関係を、分数小数マッチや数直線レースなど5つのアトラクションで学ぶゲームパーク。単位換算のおさらいも収録。間違えた問題の弱点特訓つき。', new: true },
-  { name: 'ぶんすランド', repo: 'bunsu-land', category: '教材', subject: '算数', grade: '2年生', desc: '同じ大きさに分ける「等分」と、1つ分を表す「単位分数」を、6つの島の冒険で学ぶ分数入門教材。切る・つなぐ・比べる・注ぐ・作る遊びを通して、1/2や1/4の意味に気づいていく。ナビアン図鑑や、きずなで進化する仕組み付き。', new: true },
-  { name: '約分クラッシュ', repo: 'yakubuncrash', category: '教材', subject: '算数', grade: '5年生中心', desc: '分数の約分をすばやく判断するゲーム。' },
-  { name: '約分スラッシュ', repo: 'yakubunslash', category: '教材', subject: '算数', grade: '5〜6年生（発展）', desc: '約分をゲーム形式で練習するバトル教材。' },
-  { name: '分数のかけ算・わり算', repo: '-bunkakebunwari', category: '教材', subject: '算数', grade: '6年生', desc: '分数×分数・÷分数をステップで考えながら解く冒険型教材。XPとバッジ集め、間違えた問題のとっくん付き。' },
-  { name: '分数×÷整数 しくみ図鑑', repo: 'bunsuuseisuukeisan', category: '教材', subject: '算数', grade: '5〜6年生', desc: '分数×整数・分数÷整数のしくみを、図で確かめながら学ぶ算数教材。' },
-  { name: '分数の計算練習', repo: 'bunsu4nen', category: '教材', subject: '算数', grade: '4年生', desc: '同分母分数のたし算・ひき算を、分母はそのまま→分子の計算→帯分数に直す、のスモールステップで解く。例題ガイドと、間違えた問題をくり返す「とっくん」付き。', new: true },
-  { name: '小数のたし算・ひき算', repo: 'shosu4nen', category: '教材', subject: '算数', grade: '4年生', desc: '小数点をそろえた筆算を、位ごとに1桁ずつ解くスモールステップ練習。小数×整数・÷整数は「5年生につながる内容」として折りたたみに収録。間違えた問題をくり返す「とっくん」付き。', new: true },
-  { name: '小数のかけ算', repo: 'shosu-kakezan', category: '教材', subject: '算数', grade: '5年生', desc: '見当→筆算→小数点の位置確認の3ステップで解く、小数×小数の計算練習。筆算は整数として位ごとに計算し、小数点は2つの数の小数点以下のけた数を自分で数えて打つ。間違えた問題を段階別に記録し、くり返す「とっくん」付き。', new: true },
-  { name: '小数のわり算', repo: 'shosu-warizan', category: '教材', subject: '算数', grade: '5年生', desc: '見当→筆算→小数点の位置確認の3ステップで解く、小数÷小数の計算練習。何倍して整数に直してから、商を位ごとに立てる筆算を「たてる・かける・ひく・おろす」の表示と役割の色分けで進める。間違えた問題を段階別に記録し、くり返す「とっくん」付き。', new: true },
-  { name: '百マス計算', repo: 'hyakumasu', category: '教材', subject: '算数', grade: '1〜6年生', desc: 'たし算・ひき算・かけ算を、100・50・30マスで練習。タイム、正答率、ミス復習、プリント作成にも対応。' },
-  { name: '時計べんきょう', repo: 'tokeibenkyo', category: '教材', subject: '算数', grade: '1〜2年生', desc: '時計の針を見て時刻を読み、「時刻と時間」の基礎を練習する。' },
-  { name: 'ことばの森・立式の旅', repo: 'bunsyo-dai', category: '教材', subject: '算数', grade: '1〜3年生', desc: '文章を読んで数量の関係をつかみ、自分で式をたてる教材。1回7問、式をたてる→答えを出す二段階で立式を練習し、旅のお宝バッジも集める。' },
-  { name: '数のしくみ', repo: 'kazunosikumi', category: '教材', subject: '算数', grade: '2〜3年生', desc: '2〜3年生向けに、数の見方や仕組みを考えながら学ぶ算数教材。' },
-  { name: '文字と式マスター', repo: 'mojisiki', category: '教材', subject: '算数', grade: '6年生', desc: '文字を使った式の意味や考え方を練習。' },
-  { name: 'おもさを はかろう', repo: 'omosa-hakari', category: '教材', subject: '算数', grade: '3年生中心', desc: 'はかりの目盛を見て、針が示す重さを読み取る算数教材。重さの単位と目盛の読み方を練習する。' },
-  { name: '円の面積', repo: 'enmenseki', category: '教材', subject: '算数', grade: '6年生', desc: '円の面積を段階的に学ぶアドベンチャー。' },
-  { name: 'めんせき・たいせきラボ', repo: 'taiseki', category: '教材', subject: '算数', grade: '5〜6年生', desc: '面積から体積へ、公式図鑑・底面×高さ・複合図形パズル・立体ドリルで学ぶ。' },
-  { name: '単位研究所', repo: 'tanilabo', category: '教材', subject: '算数', grade: '3〜6年生', desc: '長さ・水のかさ・重さ・時間・面積・体積を、数と単位をセットで考えながら6つのラボで研究する。' },
-  { name: '比のパーク', repo: 'ratiopark', category: '教材', subject: '算数', grade: '6年生', desc: '「比とその利用」を8つのゲームで練習。同じ比、比の値、穴あき比、比チェーンなどを学ぶ。' },
-  { name: '比例・反比例パーク', repo: 'hirei-hanpirei', category: '教材', subject: '算数', grade: '6年生', desc: '6年生の比例・反比例を、見分け・表・式・グラフ・文章題の全72問で練習。1回10問、まちがえた問題は再挑戦して克服。', new: true },
-  { name: '立体のきほん', repo: 'rittaikihon', category: '教材', subject: '算数', grade: '4年生中心', desc: '立体の見方や特徴を学ぶWeb教材。' },
-  { name: 'しわけくんEX', repo: 'sententaisyo', category: '教材', subject: '算数', grade: '6年生', desc: '線対称・点対称を見分け、対称の軸の本数など図形の性質をゲーム感覚で学ぶ。' },
-  { name: 'ならべる？えらぶ？', repo: 'narabikumiawase', category: '教材', subject: '算数', grade: '6年生（発展的な考え方）', desc: '順列と組み合わせの考え方を、場面を比べながら学ぶ。' },
-  { name: '町のデータ探偵団', repo: 'detakatuyou', category: '教材', subject: '算数', grade: '6年生', desc: '5つの事件を解決しながら、散らばり・平均値・中央値・最頻値・度数分布表・ヒストグラムを学ぶ。' },
-  { name: 'がい数クエスト', repo: 'gaisu', category: '教材', subject: '算数', grade: '4年生', desc: '四捨五入、切り上げ・切り捨て、上から何けたの概数を、5つのエリアを旅しながら学ぶ。まちがえた問題は記録されて復習でき、買い物の見積もりミッションにも挑戦する。', new: true },
-  { name: '拡大図と縮図ラボ', repo: 'kakudai-syukusyo', category: '教材', subject: '算数', grade: '6年生', desc: '形のきまり、拡大図・縮図の見分け、方眼での作図、地図や間取り図の縮尺（12場面）を、4つのミッションで学ぶ。', new: true },
-  { name: 'ことむすび', repo: 'setsuzokushi', category: '教材', subject: '国語', grade: '4〜6年生', desc: '順接・逆接など接続詞の6つのはたらきを学び、文と文のつながりを考える教材。全180問（基本＋応用）で、選ばなかった選択肢との比べ読みや、間違えた問題の特訓もできる。', new: true },
+  { name: 'すうじのぼうけん', repo: '1nensasuuworld', category: '教材', subject: '算数', grade: '1年生', theme: '数としくみ', desc: '1〜10の数、10の合成、数の分解、たし算、ひき算、文章問題を、ファンタジー世界の冒険とモンスター・バトルで学ぶ。' },
+  { name: '掛け算のひっ算', repo: 'magical-kakezan', category: '教材', subject: '算数', grade: '3〜4年生中心', theme: '計算', desc: '2桁×1桁、2桁×2桁、3桁×2桁の筆算を、繰り上がりを意識しながらレベル別に練習する。' },
+  { name: 'たしひきファンタジーバトル', repo: 'tashi-hiki', category: '教材', subject: '算数', grade: '1年生中心', theme: '計算', desc: 'たし算・ひき算を、問題→バトル→特訓→再挑戦の流れでくり返し練習するファンタジー教材。' },
+  { name: '九九ファンタジーバトル', repo: 'kuku-battle-', category: '教材', subject: '算数', grade: '2年生中心', theme: '計算', desc: '九九1〜9の段を、のぼり・くだり・ランダムで練習。誤答記録、九九マップ、特訓、モンスター図鑑で定着を目指す。' },
+  { name: '割り算筆算バトル', repo: 'warizanbattle', category: '教材', subject: '算数', grade: '4年生中心（復習5〜6年生）', theme: '計算', desc: 'ファンタジー世界でモンスターと戦いながら、割り算の筆算を「たてる・かける・ひく・おろす」の順番で練習する。' },
+  { name: '割り算ファンタジーバトル', repo: 'warizanland', category: '教材', subject: '算数', grade: '3年生中心', theme: '計算', desc: 'ファンタジー世界の冒険とバトルを楽しみながら、あまりのない割り算・あまりのある割り算を練習する。' },
+  { name: '小数マスター PARK', repo: 'syousuumaster', category: '教材', subject: '算数', grade: '3年生', theme: '小数', desc: '0.1と1/10の関係を、分数小数マッチや数直線レースなど5つのアトラクションで学ぶゲームパーク。単位換算のおさらいも収録。間違えた問題の弱点特訓つき。' },
+  { name: 'ぶんすランド', repo: 'bunsu-land', category: '教材', subject: '算数', grade: '2年生', theme: '分数', desc: '同じ大きさに分ける「等分」と、1つ分を表す「単位分数」を、6つの島の冒険で学ぶ分数入門教材。切る・つなぐ・比べる・注ぐ・作る遊びを通して、1/2や1/4の意味に気づいていく。ナビアン図鑑や、きずなで進化する仕組み付き。', new: true },
+  { name: '約分クラッシュ', repo: 'yakubuncrash', category: '教材', subject: '算数', grade: '5年生中心', theme: '分数', desc: '分数の約分をすばやく判断するゲーム。' },
+  { name: '約分スラッシュ', repo: 'yakubunslash', category: '教材', subject: '算数', grade: '5〜6年生（発展）', theme: '分数', desc: '約分をゲーム形式で練習するバトル教材。' },
+  { name: '分数のかけ算・わり算', repo: '-bunkakebunwari', category: '教材', subject: '算数', grade: '6年生', theme: '分数', desc: '分数×分数・÷分数をステップで考えながら解く冒険型教材。XPとバッジ集め、間違えた問題のとっくん付き。' },
+  { name: '分数×÷整数 しくみ図鑑', repo: 'bunsuuseisuukeisan', category: '教材', subject: '算数', grade: '5〜6年生', theme: '分数', desc: '分数×整数・分数÷整数のしくみを、図で確かめながら学ぶ算数教材。' },
+  { name: '分数の計算練習', repo: 'bunsu4nen', category: '教材', subject: '算数', grade: '4年生', theme: '分数', desc: '同分母分数のたし算・ひき算を、分母はそのまま→分子の計算→帯分数に直す、のスモールステップで解く。例題ガイドと、間違えた問題をくり返す「とっくん」付き。' },
+  { name: '小数のたし算・ひき算', repo: 'shosu4nen', category: '教材', subject: '算数', grade: '4年生', theme: '小数', desc: '小数点をそろえた筆算を、位ごとに1桁ずつ解くスモールステップ練習。小数×整数・÷整数は「5年生につながる内容」として折りたたみに収録。間違えた問題をくり返す「とっくん」付き。' },
+  { name: '小数のかけ算', repo: 'shosu-kakezan', category: '教材', subject: '算数', grade: '5年生', theme: '小数', desc: '見当→筆算→小数点の位置確認の3ステップで解く、小数×小数の計算練習。筆算は整数として位ごとに計算し、小数点は2つの数の小数点以下のけた数を自分で数えて打つ。間違えた問題を段階別に記録し、くり返す「とっくん」付き。', new: true },
+  { name: '小数のわり算', repo: 'shosu-warizan', category: '教材', subject: '算数', grade: '5年生', theme: '小数', desc: '見当→筆算→小数点の位置確認の3ステップで解く、小数÷小数の計算練習。何倍して整数に直してから、商を位ごとに立てる筆算を「たてる・かける・ひく・おろす」の表示と役割の色分けで進める。間違えた問題を段階別に記録し、くり返す「とっくん」付き。', new: true },
+  { name: '百マス計算', repo: 'hyakumasu', category: '教材', subject: '算数', grade: '1〜6年生', theme: '計算', desc: 'たし算・ひき算・かけ算を、100・50・30マスで練習。タイム、正答率、ミス復習、プリント作成にも対応。' },
+  { name: '時計べんきょう', repo: 'tokeibenkyo', category: '教材', subject: '算数', grade: '1〜2年生', theme: '量と単位', desc: '時計の針を見て時刻を読み、「時刻と時間」の基礎を練習する。' },
+  { name: 'ことばの森・立式の旅', repo: 'bunsyo-dai', category: '教材', subject: '算数', grade: '1〜3年生', theme: '数としくみ', desc: '文章を読んで数量の関係をつかみ、自分で式をたてる教材。1回7問、式をたてる→答えを出す二段階で立式を練習し、旅のお宝バッジも集める。' },
+  { name: '数のしくみ', repo: 'kazunosikumi', category: '教材', subject: '算数', grade: '2〜3年生', theme: '数としくみ', desc: '2〜3年生向けに、数の見方や仕組みを考えながら学ぶ算数教材。' },
+  { name: '文字と式マスター', repo: 'mojisiki', category: '教材', subject: '算数', grade: '6年生', theme: '数としくみ', desc: '文字を使った式の意味や考え方を練習。' },
+  { name: 'おもさを はかろう', repo: 'omosa-hakari', category: '教材', subject: '算数', grade: '3年生中心', theme: '量と単位', desc: 'はかりの目盛を見て、針が示す重さを読み取る算数教材。重さの単位と目盛の読み方を練習する。' },
+  { name: '円の面積', repo: 'enmenseki', category: '教材', subject: '算数', grade: '6年生', theme: '図形', desc: '円の面積を段階的に学ぶアドベンチャー。' },
+  { name: 'めんせき・たいせきラボ', repo: 'taiseki', category: '教材', subject: '算数', grade: '5〜6年生', theme: '図形', desc: '面積から体積へ、公式図鑑・底面×高さ・複合図形パズル・立体ドリルで学ぶ。' },
+  { name: '単位研究所', repo: 'tanilabo', category: '教材', subject: '算数', grade: '3〜6年生', theme: '量と単位', desc: '長さ・水のかさ・重さ・時間・面積・体積を、数と単位をセットで考えながら6つのラボで研究する。' },
+  { name: '比のパーク', repo: 'ratiopark', category: '教材', subject: '算数', grade: '6年生', theme: '割合と比', desc: '「比とその利用」を8つのゲームで練習。同じ比、比の値、穴あき比、比チェーンなどを学ぶ。' },
+  { name: '比例・反比例パーク', repo: 'hirei-hanpirei', category: '教材', subject: '算数', grade: '6年生', theme: '割合と比', desc: '6年生の比例・反比例を、見分け・表・式・グラフ・文章題の全72問で練習。1回10問、まちがえた問題は再挑戦して克服。' },
+  { name: '立体のきほん', repo: 'rittaikihon', category: '教材', subject: '算数', grade: '4年生中心', theme: '図形', desc: '立体の見方や特徴を学ぶWeb教材。' },
+  { name: 'しわけくんEX', repo: 'sententaisyo', category: '教材', subject: '算数', grade: '6年生', theme: '図形', desc: '線対称・点対称を見分け、対称の軸の本数など図形の性質をゲーム感覚で学ぶ。' },
+  { name: 'ならべる？えらぶ？', repo: 'narabikumiawase', category: '教材', subject: '算数', grade: '6年生（発展的な考え方）', theme: '数としくみ', desc: '順列と組み合わせの考え方を、場面を比べながら学ぶ。' },
+  { name: '町のデータ探偵団', repo: 'detakatuyou', category: '教材', subject: '算数', grade: '6年生', theme: '数としくみ', desc: '5つの事件を解決しながら、散らばり・平均値・中央値・最頻値・度数分布表・ヒストグラムを学ぶ。' },
+  { name: 'がい数クエスト', repo: 'gaisu', category: '教材', subject: '算数', grade: '4年生', theme: '数としくみ', desc: '四捨五入、切り上げ・切り捨て、上から何けたの概数を、5つのエリアを旅しながら学ぶ。まちがえた問題は記録されて復習でき、買い物の見積もりミッションにも挑戦する。' },
+  { name: '拡大図と縮図ラボ', repo: 'kakudai-syukusyo', category: '教材', subject: '算数', grade: '6年生', theme: '図形', desc: '形のきまり、拡大図・縮図の見分け、方眼での作図、地図や間取り図の縮尺（12場面）を、4つのミッションで学ぶ。' },
+  { name: 'ことむすび', repo: 'setsuzokushi', category: '教材', subject: '国語', grade: '4〜6年生', theme: '読む・音読', desc: '順接・逆接など接続詞の6つのはたらきを学び、文と文のつながりを考える教材。全180問（基本＋応用）で、選ばなかった選択肢との比べ読みや、間違えた問題の特訓もできる。' },
   { name: 'P.E. kit', repo: 'P.E.-kit', category: '教材', subject: '体育', grade: '先生向け（体育授業）', desc: '得点板・対戦表・作戦ボード・記録・遅延カメラなど、体育授業で使う道具をまとめたキット。' },
-  { name: '持久走チャレンジ', repo: 'jikyusou', category: '教材', subject: '体育', grade: '1〜6年生（学年・目標に応じて）', desc: '周回数と距離を記録し、個人の目標やクラスの累計を見える化する持久走記録アプリ。' },
+  { name: '持久走チャレンジ', repo: 'jikyusou', category: '教材', subject: '体育', grade: '1〜6年生（学年・目標に応じて）', theme: '運動', desc: '周回数と距離を記録し、個人の目標やクラスの累計を見える化する持久走記録アプリ。' },
 
-  { name: '理科ラボ 3年', repo: 'rika3nen', category: '教材', subject: '理科', grade: '3年生', desc: '生き物・植物・昆虫・風とゴム・音・光・電気・磁石などを、くらべて気づき、予想してためす。' },
-  { name: '理科ラボ 4年', repo: 'rika4nen', category: '教材', subject: '理科', grade: '4年生', desc: '季節・体の動き・天気・雨水・月と星・電気・空気と水・温度・もののあたたまり方・水のすがたと温度を、関係を見つけて考える。' },
-  { name: '理科ラボ 5年', repo: 'rika5nen', category: '教材', subject: '理科', grade: '5年生', desc: '植物、メダカ・人、天気、流れる水、物のとけ方、電磁石、ふりこを、実験準備と考察まで学ぶ。' },
-  { name: '理科ラボ 6年', repo: 'rika6nen', category: '教材', subject: '理科', grade: '6年生', desc: '燃え方、体のはたらき、生物と環境、月と太陽、大地、てこ、電気、水溶液を知識・準備・考察で学ぶ。' },
-  { name: 'けんびきょうラボ', repo: 'kenbikyo', category: '教材', subject: '理科', grade: '5年生', desc: '3Dの顕微鏡を回しながら12部位の名前とはたらきを学び、反射鏡からかたづけまで全10ステップの手順を体験する理科ツール。40倍・100倍・400倍の見え方も連動。', new: true },
-  { name: 'れきし探偵団', repo: 'rekisijinbutu', category: '教材', subject: '社会', grade: '6年生中心', desc: '歴史人物と、縄文から戦後までのくらし・文化・遺跡を4択クイズで学ぶ。' },
-  { name: '歴史結び', repo: 'rekisijinbutu', path: 'history-match/', category: '教材', subject: '社会', grade: '6年生', desc: '歴史上の人物やできごとを結びつけて、関係や特徴を確かめながら学ぶ。', new: true },
-  { name: '歴史順番', repo: 'rekisijinbutu', path: 'history-order/', category: '教材', subject: '社会', grade: '6年生', desc: '歴史上のできごとを順番に並べ、時代の流れや前後関係を学ぶ。', new: true },
-  { name: '社会科たんけんポータル', repo: '3nensyakai', category: '教材', subject: '社会', grade: '3年生', desc: 'まわりの様子・市の様子・スーパー・工場・消防・警察・まちのうつりかわりの7単元を、地図や図を見ながら学ぶ探検クイズ教材。' },
-  { name: '地図探検', repo: 'chizu-tanken', category: '教材', subject: '社会', grade: '3年生', desc: '地図を見ながら、地図記号や周りの施設を見つけ、場所・距離・方位を確かめて地域の様子を探る学習教材。' },
-  { name: '都道府県マスター', repo: 'todoufuken', category: '教材', subject: '社会', grade: '4年生中心（復習・発展5〜6年生）', desc: '47都道府県の位置・県庁所在地・地域の特色を、地図パズルとクイズで学ぶ。' },
-  { name: '公民くん', repo: 'kouminkun', category: '教材', subject: '社会', grade: '6年生', desc: '日本国憲法、基本的人権、三権分立、選挙、地方自治、税金を解説・問題・活用ゲームで学ぶ。' },
-  { name: '社会の問題しらべノート', repo: 'sankenbunritu', category: '教材', subject: '社会', grade: '6年生', desc: '身近な社会の問題をテーマから選んで調べ、事実・気づき・行動をマイノートに整理する学習サイト。' },
-  { name: '日光 修学旅行事前学習', repo: 'jizen', category: '教材', subject: '社会', grade: '6年生', desc: '日光の歴史や文化を調べる修学旅行前の社会科教材。' },
-  { name: '室町しらべ', repo: 'muromachi-shirabe', category: '教材', subject: '社会', grade: '6年生', desc: '室町時代に生まれたり広まったりした文化の中から、今に残るものを選んで調べ、ノートにまとめる社会科の調べ学習サイト。' },
+  { name: '理科ラボ 3年', repo: 'rika3nen', category: '教材', subject: '理科', grade: '3年生', theme: '理科ラボ', desc: '生き物・植物・昆虫・風とゴム・音・光・電気・磁石などを、くらべて気づき、予想してためす。' },
+  { name: '理科ラボ 4年', repo: 'rika4nen', category: '教材', subject: '理科', grade: '4年生', theme: '理科ラボ', desc: '季節・体の動き・天気・雨水・月と星・電気・空気と水・温度・もののあたたまり方・水のすがたと温度を、関係を見つけて考える。' },
+  { name: '理科ラボ 5年', repo: 'rika5nen', category: '教材', subject: '理科', grade: '5年生', theme: '理科ラボ', desc: '植物、メダカ・人、天気、流れる水、物のとけ方、電磁石、ふりこを、実験準備と考察まで学ぶ。' },
+  { name: '理科ラボ 6年', repo: 'rika6nen', category: '教材', subject: '理科', grade: '6年生', theme: '理科ラボ', desc: '燃え方、体のはたらき、生物と環境、月と太陽、大地、てこ、電気、水溶液を知識・準備・考察で学ぶ。' },
+  { name: 'けんびきょうラボ', repo: 'kenbikyo', category: '教材', subject: '理科', grade: '5年生', theme: '理科ラボ', desc: '3Dの顕微鏡を回しながら12部位の名前とはたらきを学び、反射鏡からかたづけまで全10ステップの手順を体験する理科ツール。40倍・100倍・400倍の見え方も連動。' },
+  { name: 'れきし探偵団', repo: 'rekisijinbutu', category: '教材', subject: '社会', grade: '6年生中心', theme: '歴史', desc: '歴史人物と、縄文から戦後までのくらし・文化・遺跡を4択クイズで学ぶ。' },
+  { name: '歴史結び', repo: 'rekisijinbutu', path: 'history-match/', category: '教材', subject: '社会', grade: '6年生', theme: '歴史', desc: '歴史上の人物やできごとを結びつけて、関係や特徴を確かめながら学ぶ。' },
+  { name: '歴史順番', repo: 'rekisijinbutu', path: 'history-order/', category: '教材', subject: '社会', grade: '6年生', theme: '歴史', desc: '歴史上のできごとを順番に並べ、時代の流れや前後関係を学ぶ。' },
+  { name: '社会科たんけんポータル', repo: '3nensyakai', category: '教材', subject: '社会', grade: '3年生', theme: '地理・地域', desc: 'まわりの様子・市の様子・スーパー・工場・消防・警察・まちのうつりかわりの7単元を、地図や図を見ながら学ぶ探検クイズ教材。' },
+  { name: '地図探検', repo: 'chizu-tanken', category: '教材', subject: '社会', grade: '3年生', theme: '地理・地域', desc: '地図を見ながら、地図記号や周りの施設を見つけ、場所・距離・方位を確かめて地域の様子を探る学習教材。' },
+  { name: '都道府県マスター', repo: 'todoufuken', category: '教材', subject: '社会', grade: '4年生中心（復習・発展5〜6年生）', theme: '地理・地域', desc: '47都道府県の位置・県庁所在地・地域の特色を、地図パズルとクイズで学ぶ。' },
+  { name: '公民くん', repo: 'kouminkun', category: '教材', subject: '社会', grade: '6年生', theme: '公民・くらし', desc: '日本国憲法、基本的人権、三権分立、選挙、地方自治、税金を解説・問題・活用ゲームで学ぶ。' },
+  { name: '社会の問題しらべノート', repo: 'sankenbunritu', category: '教材', subject: '社会', grade: '6年生', theme: '公民・くらし', desc: '身近な社会の問題をテーマから選んで調べ、事実・気づき・行動をマイノートに整理する学習サイト。' },
+  { name: '日光 修学旅行事前学習', repo: 'jizen', category: '教材', subject: '社会', grade: '6年生', theme: '地理・地域', desc: '日光の歴史や文化を調べる修学旅行前の社会科教材。' },
+  { name: '室町しらべ', repo: 'muromachi-shirabe', category: '教材', subject: '社会', grade: '6年生', theme: '歴史', desc: '室町時代に生まれたり広まったりした文化の中から、今に残るものを選んで調べ、ノートにまとめる社会科の調べ学習サイト。' },
 
-  { name: '炒める調理', repo: 'itammeru', category: '教材', subject: '家庭科', grade: '5〜6年生', desc: 'いためる調理のよさを、食感・水分・時間・おいしさと見た目・栄養・安全と衛生の6つの視点で学ぶWeb教材。' },
-  { name: '英検5級チャレンジ', repo: 'eiken5', category: '教材', subject: '英語', grade: '小学生（英検5級相当）', desc: '語彙・会話・文のルール・短い英文を、短い問題と間違い復習で練習する。' },
-  { name: 'くるまスタディ・サーキット', repo: 'kuruma', category: '教材', subject: 'その他', grade: '1〜6年生', desc: 'GTマシンでレースしながら、国語・算数・理科・社会の2択問題（全321問）に挑戦。ポイントをためてマシンをカスタムできる。' },
-  { name: 'LIAR EYE（ライアーアイ）', repo: 'LIAR-EYE', category: '教材', subject: '国語', grade: '小学生（論理的思考・推理）', desc: '学校生活の小さな謎を、6人の発言から論理的に解き明かす推理パズル。全30問。', new: true },
+  { name: '炒める調理', repo: 'itammeru', category: '教材', subject: '家庭科', grade: '5〜6年生', theme: '調理・食', desc: 'いためる調理のよさを、食感・水分・時間・おいしさと見た目・栄養・安全と衛生の6つの視点で学ぶWeb教材。' },
+  { name: '英検5級チャレンジ', repo: 'eiken5', category: '教材', subject: '英語', grade: '小学生（英検5級相当）', theme: '英語', desc: '語彙・会話・文のルール・短い英文を、短い問題と間違い復習で練習する。' },
+  { name: 'くるまスタディ・サーキット', repo: 'kuruma', category: '教材', subject: '教科をこえて', grade: '1〜6年生', theme: '考える・クエスト', desc: 'GTマシンでレースしながら、国語・算数・理科・社会の2択問題（全321問）に挑戦。ポイントをためてマシンをカスタムできる。' },
+  { name: 'LIAR EYE（ライアーアイ）', repo: 'LIAR-EYE', category: '教材', subject: '国語', grade: '小学生（論理的思考・推理）', theme: '読む・音読', desc: '学校生活の小さな謎を、6人の発言から論理的に解き明かす推理パズル。全30問。' },
 
-  { name: '学習の振り返り', repo: 'furikaeri', category: 'ツール', subject: 'その他', grade: '小学生・先生向け', desc: '「わかる・できる・かかわる」の視点で、児童の学習の振り返りを記録する。' },
-  { name: '学級活動の話し合い', repo: 'gakkatu', category: 'ツール', subject: 'その他', grade: '小学生・先生向け', desc: '学級活動の話し合いを、教員と児童が進めるためのWebツール。' },
+  { name: '学習の振り返り', repo: 'furikaeri', category: 'ツール', subject: '教科をこえて', grade: '小学生・先生向け', theme: '自学・記録', student: true, desc: '「わかる・できる・かかわる」の視点で、児童の学習の振り返りを記録する。' },
+  { name: '学級活動の話し合い', repo: 'gakkatu', category: 'ツール', subject: '教科をこえて', grade: '小学生・先生向け', theme: '学級・くらし', student: true, desc: '学級活動の話し合いを、教員と児童が進めるためのWebツール。' },
   { name: 'チェック・確認ツール', repo: 'checker', category: 'ツール', subject: 'その他', grade: '先生向け', desc: '宿題・プリント・作品などの提出状況を、日々の提出物と締め切り型に分けて管理する。' },
   { name: '週案作成', repo: 'jisukakuninkun', category: 'ツール', subject: 'その他', grade: '先生向け', desc: '時間割・授業時数・お知らせなどをまとめて管理できる週案作成ツール。' },
   { name: 'わくわく指名メーカー', repo: 'wakuwaku-shimei', category: 'ツール', subject: 'その他', grade: '先生向け', desc: 'ルーレット・カードめくり・くじびき・ビンゴボール・グループ分けなど、教室で使える指名・抽選ツール。' },
   { name: 'プリントメーカー', repo: 'print-maker', category: 'ツール', subject: 'その他', grade: '先生向け', desc: '授業や学習で使うプリントを作成するためのツール。' },
-  { name: '自学サポート', repo: 'jigaku-supports', category: 'ツール', subject: 'その他', grade: '1〜6年生（自学支援）', desc: '教科・時間・目的から自学メニューを選び、紙のノートで進める家庭学習を支える。', student: true, featured: true },
-  { name: '計算バトル・ファンタジー', repo: 'keisan-fantasy', category: 'ツール', subject: '算数', grade: '1〜6年生（収録教材による）', desc: 'きほんの計算・ひっ算バトル・文章題を、ひとつの入口から選べる計算学習ランチャー。', student: true, featured: true },
-  { name: 'つないでアート', repo: 'tsunaide-art', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', desc: '点と点を線でつなぎ、お手本の再現やアレンジ、自由な形・模様づくりを楽しむ図工教材。' },
-  { name: 'ピクセルアートメーカー', repo: 'pixel-art-maker', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', desc: 'マス目・色・構図を工夫し、ピクセルアートを制作・修正して作品にする図工ツール。' },
-  { name: 'もよう工房', repo: 'moyo-maker', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', desc: '辺の長さがそろったパターンブロック5種（＋飾り3種）で、ドットにぴたっと吸着させながら模様をつくる図工ツール。30度回転、左右・回転コピー、タブレット最適化レイアウトつき。', new: true },
+  { name: '自学サポート', repo: 'jigaku-supports', category: 'ツール', subject: '教科をこえて', grade: '1〜6年生（自学支援）', theme: '自学・記録', desc: '教科・時間・目的から自学メニューを選び、紙のノートで進める家庭学習を支える。', student: true, featured: true },
+  { name: '計算バトル・ファンタジー', repo: 'keisan-fantasy', category: 'ツール', subject: '算数', grade: '1〜6年生（収録教材による）', theme: '計算', desc: 'きほんの計算・ひっ算バトル・文章題を、ひとつの入口から選べる計算学習ランチャー。', student: true, featured: true },
+  { name: 'つないでアート', repo: 'tsunaide-art', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', theme: 'つくる・表現', desc: '点と点を線でつなぎ、お手本の再現やアレンジ、自由な形・模様づくりを楽しむ図工教材。' },
+  { name: 'ピクセルアートメーカー', repo: 'pixel-art-maker', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', theme: 'つくる・表現', desc: 'マス目・色・構図を工夫し、ピクセルアートを制作・修正して作品にする図工ツール。' },
+  { name: 'もよう工房', repo: 'moyo-maker', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', theme: 'つくる・表現', desc: '辺の長さがそろったパターンブロック5種（＋飾り3種）で、ドットにぴたっと吸着させながら模様をつくる図工ツール。30度回転、左右・回転コピー、タブレット最適化レイアウトつき。' },
 
   { name: 'edu-components', repo: 'edu-components', category: '素材', subject: 'その他', grade: '共通基盤', desc: '画面遷移、出題、判定、得点、保存、進捗を担うロジック部品集。', foundation: true },
   { name: 'edu-effects', repo: 'edu-effects', category: '素材', subject: 'その他', grade: '共通基盤', desc: '教材UI、CSS、正誤・達成・バッジ演出のカタログ。', foundation: true },
   { name: '音のレシピ', repo: 'sounds-recipe-', category: '素材', subject: 'その他', grade: '共通基盤', desc: 'Web Audio APIで使える教材向けサウンドレシピ。', foundation: true },
   { name: 'edu-assets', repo: 'edu-assets', category: '素材', subject: 'その他', grade: '共通基盤', desc: '共通・教科別バッジ、エレメント、コレクション画像。', foundation: true },
 
-{ name: 'たし算の筆算', repo: 'tashizan-hissan', category: '教材', subject: '算数', grade: '2〜3年生', desc: 'たし算の筆算を、くり上がりの判断とくらいごとの操作に分けて練習する算数教材。' },
-{ name: 'ひき算の筆算', repo: 'hikizan-hissan', category: '教材', subject: '算数', grade: '2〜3年生', desc: 'ひき算の筆算を、くり下がりの判断とくらいごとの操作に分けて練習する算数教材。' },
-{ name: '米づくりゲームブック', repo: 'shakai-gamebook', path: 'kome-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', desc: '春の準備から収穫・出荷まで、米づくりの一年を判断しながら体験するゲームブック。水管理や稲の育ちなどの状態が選択で変化し、クリアでバッジがもらえる。' },
-{ name: '自動車づくりゲームブック', repo: 'shakai-gamebook', path: 'jidosha-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', desc: '企画からプレス・溶接・塗装・組立・検査・出荷まで、一台の車ができる工程と工夫を判断しながら体験するゲームブック。クリアでバッジがもらえる。' },
-{ name: 'ニュースづくりゲームブック', repo: 'shakai-gamebook', path: 'news-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', desc: '取材して、確かめて、選んで、伝える。ニュースができるまでの判断を体験するゲームブック。正確さや信頼の状態が選択で変化し、クリアでバッジがもらえる。' },
-{ name: '運輸・物流ゲームブック', repo: 'shakai-gamebook', path: 'unyu-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', desc: '何を、どこから、どう運ぶか。輸送方法や物流拠点をつなぎ、ものが届くまでを考えるゲームブック。クリアでバッジがもらえる。' },
-{ name: '防災ゲームブック', repo: 'shakai-gamebook', path: 'bosai.html', category: '教材', subject: '社会', grade: '5年生中心', desc: '大雨・地震・津波・火山・大雪から一つを選び、その災害に合った備えと行動を考えるゲームブック。クリアでバッジがもらえる。' },
-{ name: '水産業ゲームブック', repo: 'shakai-gamebook', path: 'suisan.html', category: '教材', subject: '社会', grade: '5年生中心', desc: '魚をとる・育てる・届ける。海の環境や魚の量、新鮮さや安全を考えながら水産業のしくみを体験するゲームブック。クリアでバッジがもらえる。' },
-{ name: 'WORLD QUEST', repo: 'world-quest', category: '教材', subject: '社会', grade: '5〜6年生', desc: '国旗・地域・文化・食・自然など、いろいろな入口から世界の国を知る学習クイズ。' },
-{ name: '角度ハンター ― ナビアンをつかまえろ', repo: 'kakudo-hunter', category: '教材', subject: '算数', grade: '4年生中心（復習5〜6年生）', desc: '0°の線との開きから角度を見つけるハンターモードと、分度器を自分で当てて読むモードで角度の大きさを身につける。' },
-{ name: 'コアバトル', repo: 'core-numberbattle', category: '教材', subject: '算数', grade: '3〜6年生（計算力に応じて）', desc: '4つの数字から足し算・引き算をして、コアの数字にピッタリをねらうゲーム風の計算。' },
-{ name: '読書レコード', repo: 'dokusho-record', category: '教材', subject: 'その他', grade: '1〜6年生（読書記録）', desc: '読んだ本を本棚に記録し、感想や読書目標、月・年ごとの積み重ねを振り返る。' },
-{ name: 'キャリア探究ナビ', repo: 'careergakuahu', category: '教材', subject: 'その他', grade: '6年生', desc: '「自分らしく社会とかかわるために」を軸に、15時間のキャリア探究を進める学習ガイド。' },
-{ name: 'ナビアン・クエスト', repo: '1mon-1tou', category: '教材', subject: 'その他', grade: '1〜6年生', desc: '問題を解いてナビアンのカードを集め、育てながら冒険する一問一答RPG。全学年・全教科から出題し、分野も選べる。まちがえた問題は特訓で克服できる。' },
+{ name: 'たし算の筆算', repo: 'tashizan-hissan', category: '教材', subject: '算数', grade: '2〜3年生', theme: '計算', desc: 'たし算の筆算を、くり上がりの判断とくらいごとの操作に分けて練習する算数教材。' },
+{ name: 'ひき算の筆算', repo: 'hikizan-hissan', category: '教材', subject: '算数', grade: '2〜3年生', theme: '計算', desc: 'ひき算の筆算を、くり下がりの判断とくらいごとの操作に分けて練習する算数教材。' },
+{ name: '米づくりゲームブック', repo: 'shakai-gamebook', path: 'kome-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', theme: '産業', desc: '春の準備から収穫・出荷まで、米づくりの一年を判断しながら体験するゲームブック。水管理や稲の育ちなどの状態が選択で変化し、クリアでバッジがもらえる。' },
+{ name: '自動車づくりゲームブック', repo: 'shakai-gamebook', path: 'jidosha-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', theme: '産業', desc: '企画からプレス・溶接・塗装・組立・検査・出荷まで、一台の車ができる工程と工夫を判断しながら体験するゲームブック。クリアでバッジがもらえる。' },
+{ name: 'ニュースづくりゲームブック', repo: 'shakai-gamebook', path: 'news-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', theme: '産業', desc: '取材して、確かめて、選んで、伝える。ニュースができるまでの判断を体験するゲームブック。正確さや信頼の状態が選択で変化し、クリアでバッジがもらえる。' },
+{ name: '運輸・物流ゲームブック', repo: 'shakai-gamebook', path: 'unyu-zukuri.html', category: '教材', subject: '社会', grade: '5年生中心', theme: '産業', desc: '何を、どこから、どう運ぶか。輸送方法や物流拠点をつなぎ、ものが届くまでを考えるゲームブック。クリアでバッジがもらえる。' },
+{ name: '防災ゲームブック', repo: 'shakai-gamebook', path: 'bosai.html', category: '教材', subject: '社会', grade: '5年生中心', theme: '公民・くらし', desc: '大雨・地震・津波・火山・大雪から一つを選び、その災害に合った備えと行動を考えるゲームブック。クリアでバッジがもらえる。' },
+{ name: '水産業ゲームブック', repo: 'shakai-gamebook', path: 'suisan.html', category: '教材', subject: '社会', grade: '5年生中心', theme: '産業', desc: '魚をとる・育てる・届ける。海の環境や魚の量、新鮮さや安全を考えながら水産業のしくみを体験するゲームブック。クリアでバッジがもらえる。' },
+{ name: 'WORLD QUEST', repo: 'world-quest', category: '教材', subject: '社会', grade: '5〜6年生', theme: '公民・くらし', desc: '国旗・地域・文化・食・自然など、いろいろな入口から世界の国を知る学習クイズ。' },
+{ name: '角度ハンター ― ナビアンをつかまえろ', repo: 'kakudo-hunter', category: '教材', subject: '算数', grade: '4年生中心（復習5〜6年生）', theme: '図形', desc: '0°の線との開きから角度を見つけるハンターモードと、分度器を自分で当てて読むモードで角度の大きさを身につける。' },
+{ name: 'コアバトル', repo: 'core-numberbattle', category: '教材', subject: '算数', grade: '3〜6年生（計算力に応じて）', theme: '計算', desc: '4つの数字から足し算・引き算をして、コアの数字にピッタリをねらうゲーム風の計算。' },
+{ name: '読書レコード', repo: 'dokusho-record', category: '教材', subject: '教科をこえて', grade: '1〜6年生（読書記録）', theme: '自学・記録', desc: '読んだ本を本棚に記録し、感想や読書目標、月・年ごとの積み重ねを振り返る。' },
+{ name: 'キャリア探究ナビ', repo: 'careergakuahu', category: '教材', subject: '教科をこえて', grade: '6年生', theme: '学級・くらし', desc: '「自分らしく社会とかかわるために」を軸に、15時間のキャリア探究を進める学習ガイド。' },
+{ name: 'ナビアン・クエスト', repo: '1mon-1tou', category: '教材', subject: '教科をこえて', grade: '1〜6年生', theme: '考える・クエスト', desc: '問題を解いてナビアンのカードを集め、育てながら冒険する一問一答RPG。全学年・全教科から出題し、分野も選べる。まちがえた問題は特訓で克服できる。' },
 { name: '給食タイマー', repo: 'kyushoku-timer', category: 'ツール', subject: 'その他', grade: '学年共通（教室用）', desc: '給食準備・食事・時計・歯みがきの時間を切り替えて使える教室向けタイマー。' },
 { name: 'ファイル工房', repo: 'pdf-kit', category: 'ツール', subject: 'その他', grade: '先生向け', desc: 'PDF・画像の分割・結合・変換など、授業で使うファイル作業をまとめて行えるツール。' },
-{ name: 'ナビアン先生シールメーカー', repo: 'navi-sticker-maker', category: 'ツール', subject: 'その他', grade: '先生向け', desc: 'ナビキャラやモンスターの画像に先生のひとことを添えて、A4全面シール用紙に印刷できるシール作成ツール。形・背景・シールの大きさも調整できる。', new: true },
-{ name: 'THINK LAB', repo: 'THINK-LAB', category: 'ツール', subject: 'その他', grade: '1〜6年生', desc: 'ベン図・フィッシュボーン・マインドマップなど30種の思考ツールを選んで、図を見ながら考えを書き込める。入力は端末に自動保存され、印刷もできる。', student: true, new: true },
-{ name: '公式の使い分け', repo: 'kousiki-siwake', category: '教材', subject: '算数', grade: '5〜6年生', desc: '図形の問題場面から、面積や体積など、どの公式を使えばよいかを考える力を育てる算数教材。' },
-{ name: '倍・約数メイズ', repo: 'bai-yaku-maze', category: '教材', subject: '算数', grade: '5年生中心（復習6年生）', desc: '倍数・約数の見方を、迷路や選択問題で繰り返し練習する算数教材。' },
+{ name: 'ナビアン先生シールメーカー', repo: 'navi-sticker-maker', category: 'ツール', subject: 'その他', grade: '先生向け', desc: 'ナビキャラやモンスターの画像に先生のひとことを添えて、A4全面シール用紙に印刷できるシール作成ツール。形・背景・シールの大きさも調整できる。' },
+{ name: 'THINK LAB', repo: 'THINK-LAB', category: 'ツール', subject: '教科をこえて', grade: '1〜6年生', theme: '考える・クエスト', desc: 'ベン図・フィッシュボーン・マインドマップなど30種の思考ツールを選んで、図を見ながら考えを書き込める。入力は端末に自動保存され、印刷もできる。', student: true },
+{ name: '公式の使い分け', repo: 'kousiki-siwake', category: '教材', subject: '算数', grade: '5〜6年生', theme: '図形', desc: '図形の問題場面から、面積や体積など、どの公式を使えばよいかを考える力を育てる算数教材。' },
+{ name: '倍・約数メイズ', repo: 'bai-yaku-maze', category: '教材', subject: '算数', grade: '5年生中心（復習6年生）', theme: '数としくみ', desc: '倍数・約数の見方を、迷路や選択問題で繰り返し練習する算数教材。' },
 { name: '看護目標メーカー', repo: 'kangomokuhyo', category: 'ツール', subject: 'その他', grade: '先生向け', desc: '看護目標を作成・整理するための先生向けツール。' },
-{ name: '音読スナップ', repo: 'ondoku', category: '教材', subject: '国語', grade: '1〜6年生（音読支援）', desc: '音読するページを端末に登録し、写真を見ながら録音・記録できる音読支援アプリ。' },
-{ name: 'ものさしハンター', repo: 'nagasa-hunter', category: '教材', subject: '算数', grade: '2〜3年生中心', desc: 'ものさしを動かして0に合わせ、長さを読んで逃げたナビアンをつかまえる学習アプリ。' },
-{ name: 'タングラム', repo: 'moyo-maker', path: 'tangram.html', category: '教材', subject: '算数', grade: '1〜6年生', desc: '7つのピースを回したり裏返したりして、お題の形をつくる図形パズル。お題19種類、ヒントと完成判定つき。', new: true },
+{ name: '音読スナップ', repo: 'ondoku', category: '教材', subject: '国語', grade: '1〜6年生（音読支援）', theme: '読む・音読', desc: '音読するページを端末に登録し、写真を見ながら録音・記録できる音読支援アプリ。' },
+{ name: 'ものさしハンター', repo: 'nagasa-hunter', category: '教材', subject: '算数', grade: '2〜3年生中心', theme: '量と単位', desc: 'ものさしを動かして0に合わせ、長さを読んで逃げたナビアンをつかまえる学習アプリ。' },
+{ name: 'タングラム', repo: 'moyo-maker', path: 'tangram.html', category: '教材', subject: '算数', grade: '1〜6年生', theme: '図形', desc: '7つのピースを回したり裏返したりして、お題の形をつくる図形パズル。お題19種類、ヒントと完成判定つき。' },
 { name: '勤務管理', repo: 'kinmukanri', category: 'ツール', subject: 'その他', grade: '先生向け', desc: '出勤・退勤、勤務時間、時間外、早出、月別集計などを端末内で管理する学校向けツール。' },
 { name: 'デジタル教科書ランチャー', repo: 'digital-textbook-launcher', category: 'ツール', subject: 'その他', grade: '先生向け', desc: '教科を入口に、登録したデジタル教科書の公式ログイン先をすぐ開けるランチャー。' },
-{ name: '割合ステップ', repo: 'wariai-park', category: '教材', subject: '算数', grade: '5年生', desc: '二重数直線で「1（もとにする量）」から矢印を引っ張る見方を身につけながら、割合・比べる量・もとにする量の求め方と、小数・％・歩合の読み替えを練習する。間違いの記録と特訓つき。', student: true, new: true },
-{ name: 'よむたんけん', repo: 'yomu-tanken', category: '教材', subject: '国語', grade: '1〜2年生', desc: '短い物語と説明文を読んで、答えが書いてある文を本文からタップで探す練習。文の順番を並べ替える問題もあり、つまずいた問題は記録されて特訓で出し直せる。文章は全28本・200問。', student: true, new: true },
-{ name: 'アートdeブロック', repo: 'voxel-studio-3d', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', desc: '3Dブロックを積み上げて作品を作るクリエイター。6種の形と18色、対称ミラーや塗り替えも使えて、サンプル作品の改造から始められる。作品は自動で保存され、写真に残すこともできる。ナビキャラが案内役で登場する。', student: true, new: true },
-{ name: 'こねこね studio', repo: 'konekone-studio', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', desc: '指やタッチペンで粘土をこねて形を作る造形あそび。もる・ほる・つまむ・なでる・たたく・ぬるの6つの道具と色ぬり、左右対称やろくろも使える。作品はギャラリーに保存でき、写真にも残せる。ナビキャラが案内役で登場する。', student: true, new: true },
-{ name: 'こんだてデザイン', repo: 'kondate-lab', category: '教材', subject: '家庭科', grade: '5〜6年生', desc: '主食・主菜・副菜・汁ものを選んでお膳に並べ、3色食品群のはたらきバランスを考える献立づくり。料理は54品で、主菜・副菜は種類別に表示。ポイントは「見ながら／かくす」を切り替えでき、バランスチャレンジやちょい足し、おまかせランダムも使える。ナビキャラ「さく」が案内役。', student: true, new: true },
-  { name: 'みんなの音楽室', repo: 'music-room', category: '教材', subject: '音楽', grade: '1〜6年生', desc: '入り口で楽器を選んで演奏の練習ができる音楽室。ソプラノリコーダーは運指ガイド（ジャーマン式・バロック式の両方に対応）で穴のふさぎ方を確認でき、鍵盤ハーモニカは32鍵盤で、次に弾く鍵盤が光るガイド練習やお手本再生ができる。どちらも自分の曲を入れて練習でき、ナビキャラが案内する。', student: true, new: true },
-  { name: 'リズムうちランド', repo: 'rhythm-uchi-land', category: '教材', subject: '音楽', grade: '1〜6年生', desc: 'タン・タタ・ンタ・タウなどのリズムことばでリズムを作って演奏する音楽アプリ。自分でリズムの楽譜を作る「ためす・つくる」、お手本を聞いてまねする「まねする」、曲に合わせてたたく「あわせる」の3つのモードがあり、カスタネットやタンバリンなど5つの音で演奏できる。', student: true, new: true },
-  { name: '鉄棒チャレンジ', repo: 'tetsubou-challenge', category: '教材', subject: '体育', grade: '1〜6年生', desc: 'スポーツ庁の公式お手本動画で鉄棒の技を練習するアプリ。全20技と連続わざづくり。技ごとに「できるポイント」と公式動画へのリンクがあり、安全のやくそくをいつも表示する。練習チェックと学習の記録は端末に保存。ふりがなのON/OFFつき。', student: true, new: true },
-  { name: 'よみとく階段', repo: 'yomitoku-kaidan', category: '教材', subject: '国語', grade: '3〜4年生', desc: '3・4年生の国語「読むこと」の教材。文章を読んで、答えの根拠になる文を本文からタップで探す。「これ・それ」が何をさすかを打ち込む問題、接続語の打ち込み、段落のはたらき（構成）、要旨、図表を読む問題もあり、よむたんけん（1・2年生）のステップアップ版。間違えた問題は記録され、とっくんで再挑戦して克服できる。', student: true, new: true },
-  { name: 'CODE QUEST', repo: 'code-quest', category: '教材', subject: 'その他', grade: '1〜6年生', desc: 'ブロックを並べてパートナーを動かし、敵ナビアンを倒すビジュアルプログラミング教材。全67ミッションで順次処理・くり返し・条件分岐を段階的に学べる。算数・理科・社会・音楽・図工の教科ミッションと、自分でステージを作る自由制作つき。パートナーを育てながら、学びの記録で自分のプログラムを振り返れる。', student: true, new: true }
+{ name: '割合ステップ', repo: 'wariai-park', category: '教材', subject: '算数', grade: '5年生', theme: '割合と比', desc: '二重数直線で「1（もとにする量）」から矢印を引っ張る見方を身につけながら、割合・比べる量・もとにする量の求め方と、小数・％・歩合の読み替えを練習する。間違いの記録と特訓つき。', student: true },
+{ name: 'よむたんけん', repo: 'yomu-tanken', category: '教材', subject: '国語', grade: '1〜2年生', theme: '読む・音読', desc: '短い物語と説明文を読んで、答えが書いてある文を本文からタップで探す練習。文の順番を並べ替える問題もあり、つまずいた問題は記録されて特訓で出し直せる。文章は全28本・200問。', student: true },
+{ name: 'アートdeブロック', repo: 'voxel-studio-3d', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', theme: 'つくる・表現', desc: '3Dブロックを積み上げて作品を作るクリエイター。6種の形と18色、対称ミラーや塗り替えも使えて、サンプル作品の改造から始められる。作品は自動で保存され、写真に残すこともできる。ナビキャラが案内役で登場する。', student: true },
+{ name: 'こねこね studio', repo: 'konekone-studio', category: '教材', subject: '図工', grade: '1〜6年生（表現活動）', theme: 'つくる・表現', desc: '指やタッチペンで粘土をこねて形を作る造形あそび。もる・ほる・つまむ・なでる・たたく・ぬるの6つの道具と色ぬり、左右対称やろくろも使える。作品はギャラリーに保存でき、写真にも残せる。ナビキャラが案内役で登場する。', student: true },
+{ name: 'こんだてデザイン', repo: 'kondate-lab', category: '教材', subject: '家庭科', grade: '5〜6年生', theme: '調理・食', desc: '主食・主菜・副菜・汁ものを選んでお膳に並べ、3色食品群のはたらきバランスを考える献立づくり。料理は54品で、主菜・副菜は種類別に表示。ポイントは「見ながら／かくす」を切り替えでき、バランスチャレンジやちょい足し、おまかせランダムも使える。ナビキャラ「さく」が案内役。', student: true, new: true },
+  { name: 'みんなの音楽室', repo: 'music-room', category: '教材', subject: '音楽', grade: '1〜6年生', theme: '音楽', desc: '入り口で楽器を選んで演奏の練習ができる音楽室。ソプラノリコーダーは運指ガイド（ジャーマン式・バロック式の両方に対応）で穴のふさぎ方を確認でき、鍵盤ハーモニカは32鍵盤で、次に弾く鍵盤が光るガイド練習やお手本再生ができる。どちらも自分の曲を入れて練習でき、ナビキャラが案内する。', student: true, new: true },
+  { name: 'リズムうちランド', repo: 'rhythm-uchi-land', category: '教材', subject: '音楽', grade: '1〜6年生', theme: '音楽', desc: 'タン・タタ・ンタ・タウなどのリズムことばでリズムを作って演奏する音楽アプリ。自分でリズムの楽譜を作る「ためす・つくる」、お手本を聞いてまねする「まねする」、曲に合わせてたたく「あわせる」の3つのモードがあり、カスタネットやタンバリンなど5つの音で演奏できる。', student: true, new: true },
+  { name: '鉄棒チャレンジ', repo: 'tetsubou-challenge', category: '教材', subject: '体育', grade: '1〜6年生', theme: '運動', desc: 'スポーツ庁の公式お手本動画で鉄棒の技を練習するアプリ。全20技と連続わざづくり。技ごとに「できるポイント」と公式動画へのリンクがあり、安全のやくそくをいつも表示する。練習チェックと学習の記録は端末に保存。ふりがなのON/OFFつき。', student: true, new: true },
+  { name: 'よみとく階段', repo: 'yomitoku-kaidan', category: '教材', subject: '国語', grade: '3〜4年生', theme: '読む・音読', desc: '3・4年生の国語「読むこと」の教材。文章を読んで、答えの根拠になる文を本文からタップで探す。「これ・それ」が何をさすかを打ち込む問題、接続語の打ち込み、段落のはたらき（構成）、要旨、図表を読む問題もあり、よむたんけん（1・2年生）のステップアップ版。間違えた問題は記録され、とっくんで再挑戦して克服できる。', student: true, new: true },
+  { name: 'CODE QUEST', repo: 'code-quest', category: '教材', subject: '教科をこえて', grade: '1〜6年生', theme: '考える・クエスト', desc: 'ブロックを並べてパートナーを動かし、敵ナビアンを倒すビジュアルプログラミング教材。全67ミッションで順次処理・くり返し・条件分岐を段階的に学べる。算数・理科・社会・音楽・図工の教科ミッションと、自分でステージを作る自由制作つき。パートナーを育てながら、学びの記録で自分のプログラムを振り返れる。', student: true, new: true }
 ];
 
 const SUBJECT_ORDER = ['国語', '算数', '理科', '社会', '家庭科', '体育', '英語', '図工', '音楽', 'その他'];
@@ -322,16 +355,16 @@ const count = document.querySelector('#count');
 const resultText = document.querySelector('#resultText');
 const empty = document.querySelector('#empty');
 const resetButton = document.querySelector('#resetFilters');
-const saved = storage.load('filters', {});
-let mode = storage.load('mode', 'student');
-let category = saved.category || 'all';
-let subject = saved.subject || 'all';
-let grade = saved.grade || 'all';
-let purpose = saved.purpose || 'all';
-let newOnly = saved.newOnly === true;
-let favoritesOnly = saved.favoritesOnly === true;
+let mode = 'student';
+let category = 'all';
+let subject = 'all';
+let grade = storage.load('mygrade', 'all');
+if (!['all', '1', '2', '3', '4', '5', '6', 'common', 'teacher'].includes(grade)) grade = 'all';
+let purpose = 'all';
+let newOnly = false;
+let favoritesOnly = false;
 
-search.value = saved.query || '';
+search.value = '';
 count.textContent = items.filter(item => item.site !== false).length;
 document.querySelector('#siteCount').textContent = items.filter(item => item.site !== false).length;
 
@@ -494,7 +527,7 @@ function card(item) {
 }
 
 function saveFilters() {
-  storage.save('filters', { category, subject, grade, purpose, newOnly, favoritesOnly, query: search.value.trim() });
+  storage.save('mygrade', grade);
 }
 
 function gradeMatches(item, selectedGrade) {
@@ -532,6 +565,37 @@ function updateSceneCounts(visibleItems) {
   });
 }
 
+
+const GROUP_SUBJECT_ORDER = ['国語', '算数', '理科', '社会', '音楽', '図工', '体育', '家庭科', '英語', '教科をこえて'];
+const GROUP_THEME_ORDER = {
+  '国語': ['漢字・もじ・ローマ字', '読む・音読', 'ことば', '書く・話す'],
+  '算数': ['計算', '小数', '分数', '割合と比', '図形', '量と単位', '数としくみ'],
+  '社会': ['歴史', '地理・地域', '産業', '公民・くらし'],
+  '教科をこえて': ['自学・記録', '考える・クエスト', '学級・くらし']
+};
+function groupedCardsHtml(list) {
+  let html = '';
+  const subjects = [...GROUP_SUBJECT_ORDER];
+  for (const item of list) if (!subjects.includes(item.subject)) subjects.push(item.subject);
+  for (const subj of subjects) {
+    const inSubject = list.filter(item => item.subject === subj);
+    if (!inSubject.length) continue;
+    html += `<div class="group-head group-subject">${studentSubjectLabel(subj)}<span class="group-count">${inSubject.length}件</span></div>`;
+    const themes = [...(GROUP_THEME_ORDER[subj] || [])];
+    for (const item of inSubject) { const t = item.theme || ''; if (t && !themes.includes(t)) themes.push(t); }
+    const showTheme = themes.length > 1;
+    for (const theme of themes) {
+      const inTheme = inSubject.filter(item => (item.theme || '') === theme);
+      if (!inTheme.length) continue;
+      if (showTheme) html += `<div class="group-head group-theme">${escapeText(theme)}</div>`;
+      html += inTheme.map(card).join('');
+    }
+    const noTheme = inSubject.filter(item => !item.theme);
+    if (noTheme.length) html += noTheme.map(card).join('');
+  }
+  return html;
+}
+
 function render() {
   const query = search.value.trim().toLowerCase();
   const visibleItems = mode === 'student'
@@ -545,11 +609,12 @@ function render() {
     gradeMatches(item, grade) &&
     (!newOnly || Boolean(item.new)) &&
     (!favoritesOnly || getFavorites().has(item.repo)) &&
-    (!query || [item.name, item.desc, item.subject, item.grade, item.category].join(' ').toLowerCase().includes(query))
+    (!query || [item.name, item.desc, item.subject, item.grade, item.category, item.theme || ''].join(' ').toLowerCase().includes(query))
   );
 
-  grid.innerHTML = filtered.map(card).join('');
-  sortFavorites();
+  const useGroups = mode === 'student' && !query;
+  grid.innerHTML = useGroups ? groupedCardsHtml(filtered) : filtered.map(card).join('');
+  if (!useGroups) sortFavorites();
   updateSceneCounts(visibleItems);
   resultText.textContent = mode === 'student' ? `${filtered.length}つの学びのサイト` : `${filtered.length}件 / 全${visibleItems.length}件`;
   empty.hidden = filtered.length !== 0;
@@ -576,7 +641,6 @@ function resetFilters() {
 function setMode(nextMode) {
   const modeChanged = nextMode !== mode;
   mode = nextMode;
-  storage.save('mode', mode);
   document.body.dataset.mode = mode;
   document.querySelectorAll('.mode-tab').forEach(button => {
     const active = button.dataset.mode === mode;
@@ -612,6 +676,7 @@ function studentSubjectLabel(subjectName) {
     '家庭科': 'かていか',
     '体育': 'たいいく',
     '英語': 'えいご',
+    '教科をこえて': 'きょうかをこえて',
     '図工': 'ずこう',
     'その他': 'そのほか'
   };
@@ -630,11 +695,14 @@ function renderSubjectLabels() {
     const label = button.querySelector('span b');
     if (label) label.innerHTML = studentSubjectLabel(value);
   });
-  document.querySelectorAll('.filter-label').forEach(label => {
-    if (label.closest('.toolbar')) {
-      label.innerHTML = mode === 'student' ? '<ruby>教科<rt>きょうか</rt></ruby>' : '教科';
-    }
-  });
+  const subjectLabel = document.querySelector('#subjectFilters')?.closest('.filter-row')?.querySelector('.filter-label');
+  if (subjectLabel) {
+    subjectLabel.innerHTML = mode === 'student' ? '<ruby>教科<rt>きょうか</rt></ruby>' : '教科';
+  }
+  const gradeLabel = document.querySelector('#gradeFilters')?.closest('.filter-row')?.querySelector('.filter-label');
+  if (gradeLabel) {
+    gradeLabel.innerHTML = mode === 'student' ? '<ruby>学年<rt>がくねん</rt></ruby>' : '学年';
+  }
 }
 
 function activateSceneFilters() {

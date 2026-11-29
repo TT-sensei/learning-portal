@@ -1,4 +1,4 @@
-const CACHE_NAME = 'learning-portal-v16-20261012';
+const CACHE_NAME = 'learning-portal-v17-20261129';
 const APP_SHELL = [
   './',
   './index.html',
