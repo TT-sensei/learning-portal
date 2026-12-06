@@ -229,6 +229,8 @@ body[data-mode="student"] .character-chip { border: 0; border-radius: 16px; back
 /* Portal subject color system */
 .card[data-subject="国語"] { --subject-color: #e47786; --subject-soft: #fff0f2; --subject-ink: #a34252; }
 .card[data-subject="算数"] { --subject-color: #efa43b; --subject-soft: #fff5df; --subject-ink: #a26309; }
+.card[data-subject="生活科"] { --subject-color: #58a6d6; --subject-soft: #eaf4fc; --subject-ink: #2f6b99; }
+.card[data-subject="教科をこえて"] { --subject-color: #7186a0; --subject-soft: #edf1f6; --subject-ink: #43536b; }
 .card[data-subject="理科"] { --subject-color: #66b982; --subject-soft: #ebf8ee; --subject-ink: #2f7a4a; }
 .card[data-subject="社会"] { --subject-color: #6f91df; --subject-soft: #eef3ff; --subject-ink: #3d5fa9; }
 .card[data-subject="家庭科"] { --subject-color: #c982c5; --subject-soft: #fff0fb; --subject-ink: #914a8d; }
