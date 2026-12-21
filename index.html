@@ -1,155 +1,141 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TT-sensei 学びのポータル｜子どもと先生の学びの入口</title>
-  <meta name="description" content="子ども向けの学習サイトと、先生向けの教材・教室ツール・NAVIキャラ素材をまとめたTT-senseiのポータルです。">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <meta name="theme-color" content="#13538a">
-  <link rel="apple-touch-icon" href="https://tt-sensei.github.io/edu-assets/assets/web/badges/common/mastery/badge.webp">
-  <link rel="stylesheet" href="https://tt-sensei.github.io/edu-effects/css/edu-effects.css">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>TT-sensei 学びのポータル｜子どもと先生の学びの入口</title>
+<meta name="description" content="子ども向けの学習サイトと、先生向けの教材・教室ツール・NAVIキャラ素材をまとめたTT-senseiのポータルです。学年からでも、教科からでも探せます。">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#2b4c7e">
+<link rel="apple-touch-icon" href="https://tt-sensei.github.io/edu-assets/assets/web/badges/common/mastery/badge.webp">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#catalog">一覧へ移動</a>
-  <header class="hero">
-    <nav class="nav wrap" aria-label="メインナビゲーション">
-      <a class="brand" href="./"><span class="brand-mark">T</span><span>TT-sensei<br><small>LEARNING PORTAL</small></span></a>
-    </nav>
-    <div class="hero-inner wrap">
-      <div class="hero-main">
-      <div class="mode-switch" role="tablist" aria-label="表示するページ">
-        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="student">子ども向け</button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="teacher">先生向け</button>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <button class="brand" id="brandBtn" type="button" aria-label="トップへ戻る">
+        <span class="brand-name">TT-sensei</span>
+        <span class="brand-sub">学びのポータル</span>
+      </button>
+      <div class="searchbox" id="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="教材をさがす（例：とけい、分数、漢字）" aria-label="教材をさがす" autocomplete="off">
+        <button class="search-clear" id="searchClear" type="button" aria-label="検索を消す">✕</button>
       </div>
-        <div class="hero-copy hero-copy-student">
-        <p class="eyebrow">FIND TODAY'S LEARNING</p>
-        <h1>きょうの<ruby>学<rt>まな</rt></ruby>びを<br><span>えらぼう。</span></h1>
-        <p class="lead">やってみたい教科や教材を、すぐに見つけよう。</p>
-      </div>
-      <div class="hero-copy hero-copy-teacher" hidden>
-        <p class="eyebrow">TEACHER PORTAL</p>
-        <h1>授業と学級を<br><span>支える道具箱。</span></h1>
-        <p class="lead">学習教材、教室ツール、NAVIキャラ素材を、目的や教科からすぐに見つけられます。</p>
-      </div>
-      <dl class="hero-stats" aria-label="掲載数">
-        <div><dt>掲載サイト</dt><dd><b id="siteCount">…</b>件</dd></div>
-        <div><dt>共通基盤</dt><dd><b>6</b>種類</dd></div>
-      </dl>
-      </div>
-      <div class="student-hero-art student-only" aria-hidden="true">
-        <img src="https://raw.githubusercontent.com/TT-sensei/navi-character-/main/assets/web/groups/group-huddle.webp" alt="">
-      </div>
+      <a class="toolbox-btn" href="#/teacher" id="toolboxBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M4 13h16"/></svg>
+        先生の道具箱
+      </a>
     </div>
-  </header>
+    <div class="grade-row" role="group" aria-label="学年で絞る">
+      <span class="grade-label">学年</span>
+      <span id="gradeChips"></span>
+      <span class="grade-note">次からも同じ学年で開きます</span>
+    </div>
+  </div>
+</header>
 
-  <main class="wrap main">
-    <section class="teacher-purpose-entry teacher-only" aria-labelledby="teacherPurposeTitle">
+<main>
+  <!-- ===== トップ ===== -->
+  <div class="view" id="view-home">
+    <section class="hero">
+      <div>
+        <p class="hero-eyebrow">TT-SENSEI LEARNING PORTAL</p>
+        <h1>今日は、<span class="h1-break">どれから開いてみよう。</span></h1>
+        <p class="hero-lead">学年からでも、教科からでも。6人のナビキャラが案内します。</p>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="guide-line" id="heroGuide" aria-live="polite"></div>
+      </div>
+      <figure class="hero-art" id="heroArt">
+        <img class="hero-art-img" src="https://tt-sensei.github.io/navi-character-/assets/web/groups/group-standing-peace.webp" alt="並んで笑う6人のナビキャラ" width="1024" height="576" fetchpriority="high">
+        <div class="hero-legend" aria-label="学年の担当">
+          <span style="--c:#2b4c7e"><i></i>1年 りく</span>
+          <span style="--c:#35936b"><i></i>2年 さく</span>
+          <span style="--c:#c65d7b"><i></i>3年 そら</span>
+          <span style="--c:#cf8438"><i></i>4年 つき</span>
+          <span style="--c:#3a7bd5"><i></i>5年 かい</span>
+          <span style="--c:#7a68c9"><i></i>6年 なみ</span>
+        </div>
+        <figcaption>案内役の6人。学年と教科、どちらからでもどうぞ。</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-label="学年の入口">
       <div class="section-head">
-        <div><p class="eyebrow">START WITH YOUR PURPOSE</p><h2 id="teacherPurposeTitle">何をしたいですか？</h2></div>
-        <p>目的を選ぶと、関連する教材やツールに絞り込めます。</p>
+        <h2>学年から探す</h2>
+        <span class="count">1年生りくから、6年生なみまで</span>
+        <span class="spacer"></span>
+        <span id="gradeSelectedNote"></span>
       </div>
-      <div class="teacher-purpose-grid">
-        <button class="teacher-purpose-card" type="button" data-purpose="lesson" aria-pressed="false">
-          <span class="purpose-number">01</span><span class="purpose-title">授業で使う</span><span class="purpose-description">子どもが学ぶ教材を探す</span><span class="purpose-arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="teacher-purpose-card" type="button" data-purpose="classroom" aria-pressed="false">
-          <span class="purpose-number">02</span><span class="purpose-title">教室で使う</span><span class="purpose-description">日々の活動を支えるツール</span><span class="purpose-arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="teacher-purpose-card" type="button" data-purpose="create" aria-pressed="false">
-          <span class="purpose-number">03</span><span class="purpose-title">教材をつくる</span><span class="purpose-description">プリントや問題づくりに</span><span class="purpose-arrow" aria-hidden="true">→</span>
-        </button>
-        <button class="teacher-purpose-card" type="button" data-purpose="assets" aria-pressed="false">
-          <span class="purpose-number">04</span><span class="purpose-title">素材を探す</span><span class="purpose-description">画像や制作の共通基盤</span><span class="purpose-arrow" aria-hidden="true">→</span>
-        </button>
+      <div class="grade-entrances" id="gradeEntrances"></div>
+    </section>
+
+    <section class="section" aria-label="おすすめの入口">
+      <div class="section-head">
+        <h2>おすすめから探す</h2>
+        <span class="count">学習の目的からどうぞ</span>
+      </div>
+      <div class="purpose-entrances" id="purposeEntrances"></div>
+    </section>
+
+    <section class="section" aria-label="教科の入口">
+      <div class="section-head">
+        <h2>教科から探す</h2>
+        <span class="count">気になる教科からどうぞ</span>
+      </div>
+      <div class="subject-entrances" id="subjectEntrances"></div>
+      <div class="all-banner">
+        <div>
+          <h3 id="allBannerTitle">130件を見渡す</h3>
+          <p>種類・学年・教科で絞って探せます。</p>
+        </div>
+        <span class="spacer"></span>
+        <a class="primary-btn" href="#/all">ぜんぶの一覧を開く →</a>
       </div>
     </section>
 
-    <section class="foundation teacher-only" aria-labelledby="foundationTitle">
-      <div class="section-head foundation-head">
-        <div><p class="eyebrow">COMMON FOUNDATION</p><h2 id="foundationTitle">先生のための共通素材と設計基盤</h2></div>
-        <p>教材づくりのための制作環境への入口です。授業で使う教材・ツールは、下の一覧からも開けます。</p>
+    <section class="section" id="recentSection" aria-label="最近ひらいたもの">
+      <div class="section-head">
+        <h2>最近ひらいたもの</h2>
+        <span class="count" id="recentCount"></span>
+        <span class="spacer"></span>
+        <button class="text-btn" id="recentClear" type="button" hidden>履歴を消す</button>
       </div>
-      <div class="foundation-grid">
-        <article class="foundation-card edu-card edu-card-pad"><span class="foundation-kind">HUB</span><h3>edu-kit</h3><p>AIと人が共通素材を選ぶための統合ガイド</p><div class="foundation-actions"><a href="https://tt-sensei.github.io/edu-kit/" target="_blank" rel="noopener">カタログ</a></div></article>
-        <article class="foundation-card edu-card edu-card-pad"><span class="foundation-kind">LOGIC</span><h3>edu-components</h3><p>画面遷移・出題・判定・得点・保存・進捗</p><div class="foundation-actions"><a href="https://tt-sensei.github.io/edu-components/" target="_blank" rel="noopener">カタログ</a></div></article>
-        <article class="foundation-card edu-card edu-card-pad"><span class="foundation-kind">UI / CSS</span><h3>edu-effects</h3><p>教材UI・正誤・達成・バッジ・画面演出</p><div class="foundation-actions"><a href="https://tt-sensei.github.io/edu-effects/" target="_blank" rel="noopener">カタログ</a></div></article>
-        <article class="foundation-card edu-card edu-card-pad"><span class="foundation-kind">SOUND</span><h3>sounds-recipe-</h3><p>Web Audio APIで使う教材向けサウンド</p><div class="foundation-actions"><a href="https://tt-sensei.github.io/sounds-recipe-/" target="_blank" rel="noopener">カタログ</a></div></article>
-        <article class="foundation-card edu-card edu-card-pad"><span class="foundation-kind">IMAGE</span><h3>edu-assets</h3><p>バッジ・エレメント・コレクション画像</p><div class="foundation-actions"><a href="https://tt-sensei.github.io/edu-assets/" target="_blank" rel="noopener">カタログ</a></div></article>
-        <article class="foundation-card edu-card edu-card-pad"><span class="foundation-kind">NAVI</span><h3>NAVI CHARACTER</h3><p>6人のナビキャラ、日常・学習・ファンタジー素材</p><div class="foundation-actions"><a href="https://tt-sensei.github.io/navi-character-/" target="_blank" rel="noopener">素材サイト</a></div></article>
-      </div>
+      <div id="recentBody"></div>
     </section>
 
-    <section id="catalog" aria-labelledby="catalogTitle">
-      <div class="section-head catalog-head">
-        <div><p class="eyebrow" id="catalogEyebrow">LEARNING SITES</p><h2 id="catalogTitle"><ruby>学習<rt>がくしゅう</rt></ruby>サイトをえらぶ</h2></div>
-        <p id="resultText" aria-live="polite"></p>
+    <section class="section" id="favSection" aria-label="お気に入り">
+      <div class="section-head">
+        <h2>お気に入り</h2>
+        <span class="count" id="favCount"></span>
       </div>
-
-      <div class="catalog-layout"><aside class="side-col"><section class="toolbar edu-card" aria-label="検索と絞り込み">
-        <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="サイト名・内容で検索…" autocomplete="off"></label>
-        <div class="filter-row teacher-only"><span class="filter-label">種類</span><div class="filters" id="categoryFilters">
-          <button class="filter active" type="button" data-category="all">すべて</button>
-          <button class="filter" type="button" data-category="教材">学習サイト</button>
-          <button class="filter" type="button" data-category="ツール">ツール</button>
-          <button class="filter" type="button" data-category="素材">素材・基盤</button>
-        </div></div>
-        <div class="filter-row teacher-only"><span class="filter-label">目的</span><div class="purposes" id="purposeFilters" aria-label="使う目的で絞り込む">
-          <button class="purpose-filter active" type="button" data-purpose="all" aria-pressed="true">すべて</button>
-          <button class="purpose-filter" type="button" data-purpose="lesson" aria-pressed="false">授業で使う</button>
-          <button class="purpose-filter" type="button" data-purpose="classroom" aria-pressed="false">教室で使う</button>
-          <button class="purpose-filter" type="button" data-purpose="create" aria-pressed="false">教材をつくる</button>
-          <button class="purpose-filter" type="button" data-purpose="assets" aria-pressed="false">素材を探す</button>
-        </div></div>
-        <div class="filter-row"><span class="filter-label">教科</span><div class="subjects" id="subjectFilters">
-          <button class="subject active" type="button" data-subject="all">すべて</button>
-          <button class="subject" type="button" data-subject="国語">国語</button>
-          <button class="subject" type="button" data-subject="算数">算数</button>
-          <button class="subject" type="button" data-subject="生活科">生活科</button>
-          <button class="subject" type="button" data-subject="理科">理科</button>
-          <button class="subject" type="button" data-subject="社会">社会</button>
-          <button class="subject" type="button" data-subject="家庭科">家庭科</button>
-          <button class="subject" type="button" data-subject="体育">体育</button>
-          <button class="subject" type="button" data-subject="英語">英語</button>
-          <button class="subject" type="button" data-subject="図工">図工</button>
-          <button class="subject" type="button" data-subject="音楽">音楽</button>
-          <button class="subject" type="button" data-subject="教科をこえて">教科をこえて</button>
-        </div></div>
-        <div class="filter-row"><span class="filter-label">学年</span><div class="grades" id="gradeFilters" aria-label="学年で絞り込む">
-          <button class="grade-filter active" type="button" data-grade="all" aria-pressed="true">すべて</button>
-          <button class="grade-filter" type="button" data-grade="1" aria-pressed="false">1年生</button>
-          <button class="grade-filter" type="button" data-grade="2" aria-pressed="false">2年生</button>
-          <button class="grade-filter" type="button" data-grade="3" aria-pressed="false">3年生</button>
-          <button class="grade-filter" type="button" data-grade="4" aria-pressed="false">4年生</button>
-          <button class="grade-filter" type="button" data-grade="5" aria-pressed="false">5年生</button>
-          <button class="grade-filter" type="button" data-grade="6" aria-pressed="false">6年生</button>
-          <button class="grade-filter" type="button" data-grade="common" aria-pressed="false">小学生共通</button>
-          <button class="grade-filter teacher-only" type="button" data-grade="teacher" aria-pressed="false">先生向け</button>
-        </div></div>
-        <div class="filter-row"><span class="filter-label">表示</span><div class="quick-filters" id="quickFilters" aria-label="新着・お気に入りで絞り込む">
-          <button class="quick-filter" type="button" data-quick-filter="new" aria-pressed="false">NEW 新着のみ</button>
-          <button class="quick-filter" type="button" data-quick-filter="favorites" aria-pressed="false">★ お気に入りのみ</button>
-        </div></div>
-        <button id="resetFilters" class="reset-button" type="button" hidden>絞り込みをクリア</button>
-      </section></aside><div class="catalog-main"><section class="recent" id="recentSection" hidden aria-label="最近使った教材"><div class="recent-head"><h3>最近使った教材</h3><button class="recent-clear" id="recentClear" type="button">履歴を消す</button></div><div class="recent-row" id="recentRow"></div></section>
-    <section id="grid" class="grid" aria-live="polite"><p class="loading-note">教材を読み込んでいます…</p></section></div></div>
-      <div id="empty" class="empty edu-empty edu-card" hidden><strong>条件に合うものが見つかりませんでした。</strong><p>検索語や絞り込みを変えてみてください。</p></div>
+      <div id="favBody"></div>
     </section>
 
-    <section class="note edu-status edu-status-info teacher-only">
-      <div class="note-icon" aria-hidden="true">i</div>
-      <div><strong>このポータルについて</strong><p>各カードから公開サイトとGitHubサイトの両方を開けます。デザインは<a href="https://design.digital.go.jp/" target="_blank" rel="noopener">デジタル庁デザインシステム</a>を参考にし、UIにはedu-effects、絞り込み保存にはedu-componentsを利用しています。</p></div>
+    <section class="section" id="newSection" aria-label="新着教材">
+      <div class="section-head">
+        <h2>新着教材</h2>
+        <span class="count" id="newCount"></span>
+        <span class="spacer"></span>
+        <span class="guide-mini" id="newGuide"></span>
+      </div>
+      <div id="newGrid"></div>
     </section>
-  </main>
-  <footer class="footer wrap"><span>© TT-sensei</span><span><b id="count">…</b> sites listed</span></footer>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-  </script>
-  <script type="module" src="app.js"></script>
+  </div>
+
+  <!-- ===== 教科の部屋 / 学年 / おすすめ / 道具箱 / 検索 / 一覧 ===== -->
+  <div class="view" id="view-sub" hidden></div>
+</main>
+
+<footer>
+  教材・ツールは全<span id="footCount"></span>件。学年・お気に入り・最近ひらいたものは、この端末に覚えます。<br>
+  ナビキャラ素材：<a href="https://tt-sensei.github.io/navi-character-/" target="_blank" rel="noopener">NAVI CHARACTER<span class="sr-only">（新しいタブで開きます）</span></a>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
