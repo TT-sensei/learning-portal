@@ -43,12 +43,12 @@ var GRADE_GUIDES = [
 /* 教科の入口は全部同じ大きさで、この並び */
 var SUBJECT_ORDER = ["国語", "算数", "理科", "社会", "生活科", "英語", "音楽", "図工", "体育", "家庭科", "教科をこえて"];
 var SUBJECT_INFO = {
-  "生活科": { mark:"生", color:"#58a6d6", tint:"#e8f3fb", catch:"まち・自然・くらし", line:"まちや しぜんに 目をむけて、たくさんの 発見を あつめよう。" },
-  "英語":   { mark:"英", color:"#5b8dd9", tint:"#ebf1fc", catch:"英語にチャレンジ", line:"まずは音や言い回しから。少しずつ慣れていこう。" },
-  "音楽":   { mark:"音", color:"#8a6fc9", tint:"#f1ecfb", catch:"リズムと音を楽しむ", line:"耳をすませて、リズムや音色を感じてみよう。" },
-  "図工":   { mark:"図", color:"#c96a9e", tint:"#fbeef5", catch:"つくる・表す", line:"手を動かしながら、思いついた形を試してみよう。" },
-  "体育":   { mark:"体", color:"#4f9e57", tint:"#eaf5ec", catch:"体を動かす", line:"コツをつかみながら、自分のペースで体を動かそう。" },
-  "家庭科": { mark:"家", color:"#d97b4f", tint:"#fdf0e7", catch:"料理・くらしの工夫", line:"毎日のくらしにそのまま生きる工夫を、見つけていこう。" },
+  "生活科": { icon:"https://tt-sensei.github.io/navi-character-/assets/web/items/mushimegane.webp", zoom:true, mark:"生", color:"#58a6d6", tint:"#e8f3fb", catch:"まち・自然・くらし", line:"まちや しぜんに 目をむけて、たくさんの 発見を あつめよう。" },
+  "英語":   { icon:"https://tt-sensei.github.io/navi-character-/assets/web/items/chikyugi.webp", mark:"英", color:"#5b8dd9", tint:"#ebf1fc", catch:"英語にチャレンジ", line:"まずは音や言い回しから。少しずつ慣れていこう。" },
+  "音楽":   { icon:"https://tt-sensei.github.io/navi-character-/assets/web/items/tambourine.webp", mark:"音", color:"#8a6fc9", tint:"#f1ecfb", catch:"リズムと音を楽しむ", line:"耳をすませて、リズムや音色を感じてみよう。" },
+  "図工":   { icon:"https://tt-sensei.github.io/navi-character-/assets/web/items/enogu.webp", zoom:true, mark:"図", color:"#c96a9e", tint:"#fbeef5", catch:"つくる・表す", line:"手を動かしながら、思いついた形を試してみよう。" },
+  "体育":   { icon:"https://tt-sensei.github.io/navi-character-/assets/web/items/soccer-ball.webp", mark:"体", color:"#4f9e57", tint:"#eaf5ec", catch:"体を動かす", line:"コツをつかみながら、自分のペースで体を動かそう。" },
+  "家庭科": { icon:"https://tt-sensei.github.io/navi-character-/assets/web/items/apron.webp", mark:"家", color:"#d97b4f", tint:"#fdf0e7", catch:"料理・くらしの工夫", line:"毎日のくらしにそのまま生きる工夫を、見つけていこう。" },
   "その他": { mark:"他", color:"#7186a0", tint:"#edf1f6", catch:"先生向け・素材", line:"先生向けの道具と素材はこちら。" }
 };
 
@@ -216,6 +216,7 @@ document.addEventListener("error", function (e) {
   var img = e.target;
   if (!img || img.tagName !== "IMG") return;
   if (img.classList.contains("card-img")) return;
+  if (img.classList.contains("subj-icon")) { img.remove(); return; }
   if (img.classList.contains("hero-art-img")) {
     var fig = document.getElementById("heroArt");
     if (fig) fig.classList.add("art-fallback");
@@ -359,7 +360,9 @@ function renderSubjectEntrances() {
     var catchText = g ? g.catch : info.catch;
     var top = g
       ? '<img class="subj-face" src="' + faceSrc(g.id, g.face) + '" alt="" width="44" height="44" data-fallback-label="' + esc(g.name.charAt(0)) + '">'
-      : '<span class="subj-mark" aria-hidden="true">' + esc(info.mark) + "</span>";
+      : '<span class="subj-mark" aria-hidden="true">' + esc(info.mark) +
+        (info.icon ? '<img class="subj-icon' + (info.zoom ? " zoom" : "") + '" src="' + info.icon + '" alt="" width="44" height="44" loading="lazy">' : "") +
+        "</span>";
     return '<button class="subject-entrance" type="button" data-room="' + esc(subject) + '" ' +
       'style="--c:' + style.color + ';--tint:' + style.tint + '" ' +
       'aria-label="' + esc(subjLabel(subject)) + 'の部屋へ（' + n + ' 件' + (g ? "、担当 " + esc(g.name) : "") + '）">' +
