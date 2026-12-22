@@ -85,7 +85,7 @@ var PURPOSES = [
 /* 先生の道具箱の棚分け */
 var TOOLBOX_SHELVES = [
   { title:"授業・教室で使う", note:"授業の進行と、教室運営の道具",
-    repos:["digital-textbook-launcher", "P.E.-kit", "gakkatu", "furikaeri", "THINK-LAB", "wakuwaku-shimei", "kyushoku-timer", "checker"] },
+    repos:["digital-textbook-launcher", "gakkatu", "furikaeri", "THINK-LAB", "wakuwaku-shimei", "kyushoku-timer", "checker"] },
   { title:"先生の事務", note:"週案・勤務・目標など、事務まわり",
     repos:["jisukakuninkun", "kinmukanri", "kangomokuhyo"] },
   { title:"教材をつくる", note:"プリント・問題・シール・ファイルの作成",
