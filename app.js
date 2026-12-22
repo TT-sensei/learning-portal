@@ -89,7 +89,7 @@ var TOOLBOX_SHELVES = [
   { title:"先生の事務", note:"週案・勤務・目標など、事務まわり",
     repos:["jisukakuninkun", "kinmukanri", "kangomokuhyo"] },
   { title:"教材をつくる", note:"プリント・問題・シール・ファイルの作成",
-    repos:["print-maker", "wordpuzzles-", "pdf-kit", "navi-sticker-maker", "shojo-maker"] },
+    repos:["print-maker", "wordpuzzles-", "pdf-kit", "navi-sticker-maker", "shojo-maker", "calendar-maker"] },
   { title:"素材を探す", note:"そのまま使える画像・音・バッジ",
     repos:["navi-character-", "edu-assets", "sounds-recipe-"] },
   { title:"教材制作の共通基盤", note:"教材の土台になる部品と仕組み",
